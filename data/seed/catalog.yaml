@@ -1,0 +1,1271 @@
+# =============================================================
+# İşbilir SSH - Ürün kataloğu (sahte veri, Anadolu Makina A.Ş.)
+# Tüm seed verisi bu dosyadan türetilir: servis kayıtlarındaki
+# arızalar, teşhisler, değişen parçalar ve kılavuzlardaki hata kodları.
+#
+# likely_causes.weight : o nedenin görülme olasılığı (toplamı 1.0)
+# likely_causes.parts  : o neden için değişen parçalar (boş = ayar/temizlik)
+# Fiyatlar TL (TRY), KDV hariç.
+# =============================================================
+currency: TRY
+models:
+  - code: X-100
+    name: Vidalı Kompresör 22 kW
+    category: Kompresör
+    warranty_months: 24
+    components: [vida bloğu, ana motor, emiş valfi, yağ separatörü, yağ soğutucu, kontrol ünitesi, tahrik kayışı]
+    error_codes:
+      - code: K-101
+        description: Basma sıcaklığı yüksek
+        severity: High
+        likely_causes:
+          - cause: Yağ soğutucu radyatör kirli veya tıkalı
+            parts: []
+            weight: 0.35
+          - cause: Yağ seviyesi düşük
+            parts: [GN-9001]
+            weight: 0.25
+          - cause: Termostatik yağ valfi arızası
+            parts: [KP-1007]
+            weight: 0.2
+          - cause: Soğutma fanı motoru arızası
+            parts: [KP-1009]
+            weight: 0.2
+      - code: K-102
+        description: Yağ basıncı düşük
+        severity: High
+        likely_causes:
+          - cause: Yağ filtresi tıkalı
+            parts: [KP-1002]
+            weight: 0.45
+          - cause: Yağ seviyesi düşük
+            parts: [GN-9001]
+            weight: 0.3
+          - cause: Yağ hortumunda kaçak
+            parts: [KP-1024]
+            weight: 0.25
+      - code: K-103
+        description: Hava basıncı set değerine ulaşmıyor
+        severity: Medium
+        likely_causes:
+          - cause: Hava emiş filtresi tıkalı
+            parts: [KP-1001]
+            weight: 0.3
+          - cause: Emiş valfi tam açılmıyor
+            parts: [KP-1004]
+            weight: 0.3
+          - cause: Hat üzerinde hava kaçağı
+            parts: []
+            weight: 0.25
+          - cause: Tahrik kayışı kayıyor
+            parts: [KP-1010]
+            weight: 0.15
+      - code: K-104
+        description: Basınçlı havada yağ taşınması
+        severity: Medium
+        likely_causes:
+          - cause: Yağ separatör elemanı ömrünü doldurmuş
+            parts: [KP-1003]
+            weight: 0.6
+          - cause: Yağ seviyesi fazla
+            parts: []
+            weight: 0.25
+          - cause: Minimum basınç valfi arızası
+            parts: [KP-1006]
+            weight: 0.15
+      - code: K-105
+        description: Ana motor aşırı akım
+        severity: High
+        likely_causes:
+          - cause: Termik röle ayarı düşük veya röle arızalı
+            parts: [GN-9010]
+            weight: 0.3
+          - cause: Motor rulmanı aşınmış
+            parts: [KP-1023]
+            weight: 0.3
+          - cause: Besleme geriliminde faz dengesizliği
+            parts: []
+            weight: 0.25
+          - cause: Yıldız-üçgen geçişinde kontaktör arızası
+            parts: [KP-1015]
+            weight: 0.15
+      - code: K-106
+        description: Yıldız-üçgen geçiş hatası
+        severity: Medium
+        likely_causes:
+          - cause: Kontaktör kontakları yanmış
+            parts: [KP-1015]
+            weight: 0.6
+          - cause: Zaman rölesi ayarı hatalı
+            parts: []
+            weight: 0.4
+      - code: K-107
+        description: Faz sırası hatalı veya faz eksik
+        severity: Critical
+        likely_causes:
+          - cause: Besleme hattında faz kaybı
+            parts: []
+            weight: 0.7
+          - cause: Pano girişinde gevşek bağlantı
+            parts: []
+            weight: 0.3
+      - code: K-108
+        description: Emiş valfi kapanmıyor (yüksüz çalışmaya geçmiyor)
+        severity: Medium
+        likely_causes:
+          - cause: Selenoid valf bobini arızalı
+            parts: [KP-1016]
+            weight: 0.45
+          - cause: Emiş valfi pistonu sıkışmış
+            parts: [KP-1004]
+            weight: 0.35
+          - cause: Kontrol hattında tıkanıklık
+            parts: []
+            weight: 0.2
+      - code: K-109
+        description: Kayış kopması veya kayma algılandı
+        severity: High
+        likely_causes:
+          - cause: Tahrik kayışı aşınmış
+            parts: [KP-1010]
+            weight: 0.6
+          - cause: Kayış gerdirme mekanizması arızası
+            parts: [KP-1011]
+            weight: 0.4
+      - code: K-110
+        description: Vida bloğunda anormal ses ve titreşim
+        severity: Critical
+        likely_causes:
+          - cause: Vida bloğu rulmanları aşınmış
+            parts: [KP-1012]
+            weight: 0.55
+          - cause: Titreşim takozları yıpranmış
+            parts: [KP-1025]
+            weight: 0.3
+          - cause: Vida bloğu hasarlı, değişim gerekli
+            parts: [KP-1013]
+            weight: 0.15
+      - code: K-111
+        description: Basınç sensörü sinyal hatası
+        severity: Medium
+        likely_causes:
+          - cause: Basınç transmitteri arızalı
+            parts: [GN-9005]
+            weight: 0.6
+          - cause: Sensör kablosu hasarlı
+            parts: []
+            weight: 0.4
+      - code: K-112
+        description: Sıcaklık sensörü sinyal hatası
+        severity: Medium
+        likely_causes:
+          - cause: PT100 sensörü arızalı
+            parts: [GN-9006]
+            weight: 0.65
+          - cause: Sensör soketi oksitlenmiş
+            parts: []
+            weight: 0.35
+      - code: K-113
+        description: Kondens tahliye edilmiyor
+        severity: Low
+        likely_causes:
+          - cause: Otomatik tahliye valfi tıkalı
+            parts: [KP-1017]
+            weight: 0.7
+          - cause: Tahliye zamanlayıcı ayarı hatalı
+            parts: []
+            weight: 0.3
+      - code: K-114
+        description: Emniyet valfi açıyor
+        severity: High
+        likely_causes:
+          - cause: Basınç anahtarı ayarı yüksek
+            parts: [KP-1022]
+            weight: 0.4
+          - cause: Minimum basınç valfi sıkışmış
+            parts: [KP-1006]
+            weight: 0.35
+          - cause: Emniyet valfi yayı yorulmuş
+            parts: [KP-1018]
+            weight: 0.25
+      - code: K-115
+        description: Kontrol ünitesi haberleşme hatası
+        severity: Medium
+        likely_causes:
+          - cause: Kontrol ünitesi ana kartı arızalı
+            parts: [KP-1019]
+            weight: 0.4
+          - cause: 24 V güç kaynağı gerilimi düşük
+            parts: [GN-9011]
+            weight: 0.35
+          - cause: Yazılım güncellemesi gerekiyor
+            parts: []
+            weight: 0.25
+      - code: K-116
+        description: Periyodik bakım zamanı geldi
+        severity: Low
+        likely_causes:
+          - cause: Çalışma saati bakım eşiğini geçti
+            parts: [KP-1001, KP-1002, KP-1003]
+            weight: 1.0
+  - code: X-300
+    name: Hidrolik Pres 300 Ton
+    category: Hidrolik Pres
+    warranty_months: 24
+    components: [hidrolik pompa, ana silindir, basınç valfleri, yön kontrol valfi, yağ soğutucu, ışık perdesi, kontrol kartı]
+    error_codes:
+      - code: E-201
+        description: Hidrolik yağ sıcaklığı yüksek
+        severity: High
+        likely_causes:
+          - cause: Yağ soğutucu eşanjör kirli
+            parts: [HP-3012]
+            weight: 0.4
+          - cause: Yağ seviyesi düşük
+            parts: [GN-9002]
+            weight: 0.3
+          - cause: Basınç emniyet valfi sürekli açıkta (bypass)
+            parts: [HP-3006]
+            weight: 0.3
+      - code: E-202
+        description: Yağ seviyesi düşük
+        severity: Medium
+        likely_causes:
+          - cause: Hortum bağlantısında kaçak
+            parts: [HP-3014]
+            weight: 0.45
+          - cause: Silindir keçesinden kaçak
+            parts: [HP-3004]
+            weight: 0.35
+          - cause: Seviye şamandırası arızalı
+            parts: [HP-3019]
+            weight: 0.2
+      - code: E-203
+        description: Hidrolik filtre tıkalı
+        severity: Low
+        likely_causes:
+          - cause: Dönüş filtresi elemanı ömrünü doldurmuş
+            parts: [GN-9015]
+            weight: 0.8
+          - cause: Yağ kirlenmiş, yağ değişimi gerekli
+            parts: [GN-9002, GN-9015]
+            weight: 0.2
+      - code: E-204
+        description: Hidrolik basınç düşük
+        severity: High
+        likely_causes:
+          - cause: Hidrolik pompa contası aşınmış
+            parts: [HP-3001]
+            weight: 0.5
+          - cause: Hidrolik yağ seviyesi düşük
+            parts: [GN-9002]
+            weight: 0.3
+          - cause: Basınç emniyet valfi arızası
+            parts: [HP-3006]
+            weight: 0.2
+      - code: E-205
+        description: Pres strok sonunda basınç tutmuyor
+        severity: High
+        likely_causes:
+          - cause: Ana silindir keçeleri aşınmış
+            parts: [HP-3004]
+            weight: 0.5
+          - cause: Pilot çek valf kaçırıyor
+            parts: [HP-3010]
+            weight: 0.3
+          - cause: Yön kontrol valfinde iç kaçak
+            parts: [HP-3008]
+            weight: 0.2
+      - code: E-206
+        description: Pompa gürültülü çalışıyor (kavitasyon)
+        severity: Medium
+        likely_causes:
+          - cause: Emiş süzgeci tıkalı
+            parts: [HP-3013]
+            weight: 0.45
+          - cause: Yağ seviyesi düşük
+            parts: [GN-9002]
+            weight: 0.3
+          - cause: Pompa kaplini lastiği yıpranmış
+            parts: [HP-3003]
+            weight: 0.25
+      - code: E-207
+        description: Koç yavaş iniyor
+        severity: Medium
+        likely_causes:
+          - cause: Oransal basınç valfi ayarı bozuk
+            parts: [HP-3007]
+            weight: 0.4
+          - cause: Yön valfi bobini zayıf
+            parts: [HP-3009]
+            weight: 0.35
+          - cause: Yağ viskozitesi uygun değil (soğuk yağ)
+            parts: []
+            weight: 0.25
+      - code: E-208
+        description: Koç üst noktada durmuyor
+        severity: High
+        likely_causes:
+          - cause: Üst nokta yaklaşım sensörü arızalı
+            parts: [GN-9004]
+            weight: 0.55
+          - cause: Doğrusal cetvel kalibrasyonu bozuk
+            parts: []
+            weight: 0.25
+          - cause: Doğrusal cetvel arızalı
+            parts: [HP-3015]
+            weight: 0.2
+      - code: E-209
+        description: Işık perdesi ihlali
+        severity: Critical
+        likely_causes:
+          - cause: Işık perdesi lensleri kirli veya hizasız
+            parts: []
+            weight: 0.5
+          - cause: Işık perdesi verici-alıcı arızası
+            parts: [HP-3016]
+            weight: 0.3
+          - cause: Güvenlik rölesi arızalı
+            parts: [GN-9008]
+            weight: 0.2
+      - code: E-210
+        description: İki el kumanda senkron hatası
+        severity: High
+        likely_causes:
+          - cause: Butonlardan biri arızalı
+            parts: [HP-3021]
+            weight: 0.6
+          - cause: Operatör kullanım hatası
+            parts: []
+            weight: 0.4
+      - code: E-211
+        description: Valf bobini açık devre
+        severity: Medium
+        likely_causes:
+          - cause: Valf bobini yanmış
+            parts: [HP-3009]
+            weight: 0.7
+          - cause: Bobin konnektörü gevşek
+            parts: []
+            weight: 0.3
+      - code: E-212
+        description: Pozisyon sensörü sinyali yok
+        severity: High
+        likely_causes:
+          - cause: Doğrusal cetvel arızalı
+            parts: [HP-3015]
+            weight: 0.5
+          - cause: Sensör kablosu ezilmiş
+            parts: []
+            weight: 0.5
+      - code: E-213
+        description: Akümülatör ön dolum basıncı düşük
+        severity: Medium
+        likely_causes:
+          - cause: Akümülatör membranı yırtık
+            parts: [HP-3011]
+            weight: 0.6
+          - cause: Azot ön dolumu yetersiz
+            parts: []
+            weight: 0.4
+      - code: E-214
+        description: Tabla yağlama hatası
+        severity: Low
+        likely_causes:
+          - cause: Tabla yağlama pompası arızalı
+            parts: [HP-3022]
+            weight: 0.6
+          - cause: Yağlama hattı tıkalı
+            parts: []
+            weight: 0.4
+      - code: E-215
+        description: Ana motor termik attı
+        severity: High
+        likely_causes:
+          - cause: Termik röle arızalı
+            parts: [GN-9010]
+            weight: 0.35
+          - cause: Pompa zorlanıyor (yüksek basınçta uzun çalışma)
+            parts: []
+            weight: 0.35
+          - cause: Ana motor sargı izolasyonu zayıf
+            parts: [HP-3020]
+            weight: 0.3
+      - code: E-216
+        description: Kızak boşluğu fazla
+        severity: Medium
+        likely_causes:
+          - cause: Kızak aşınma plakaları aşınmış
+            parts: [HP-3017]
+            weight: 0.8
+          - cause: Kızak ayar civataları gevşek
+            parts: []
+            weight: 0.2
+      - code: E-217
+        description: Kontrol kartı haberleşme hatası
+        severity: Medium
+        likely_causes:
+          - cause: Kontrol kartı arızalı
+            parts: [HP-3024]
+            weight: 0.4
+          - cause: 24 V güç kaynağı arızalı
+            parts: [GN-9011]
+            weight: 0.35
+          - cause: PLC giriş kartı arızalı
+            parts: [GN-9012]
+            weight: 0.25
+      - code: E-218
+        description: Basınç transmitteri sinyal hatası
+        severity: Medium
+        likely_causes:
+          - cause: Basınç transmitteri arızalı
+            parts: [GN-9005]
+            weight: 0.65
+          - cause: Transmitter kablosu hasarlı
+            parts: []
+            weight: 0.35
+  - code: H-500
+    name: Dikey CNC İşleme Merkezi
+    category: CNC Tezgahı
+    warranty_months: 12
+    components: [iş mili, eksen servo sistemi, takım değiştirici, merkezi yağlama, soğutma sıvısı sistemi, talaş konveyörü, CNC kontrol ünitesi]
+    error_codes:
+      - code: C-501
+        description: İş mili aşırı ısınma
+        severity: High
+        likely_causes:
+          - cause: İş mili rulmanları aşınmış
+            parts: [CN-5001]
+            weight: 0.45
+          - cause: Spindle soğutucu fanı arızalı
+            parts: [CN-5020]
+            weight: 0.35
+          - cause: Yanlış kesme parametresi (aşırı yük)
+            parts: []
+            weight: 0.2
+      - code: C-502
+        description: İş mili sürücü alarmı
+        severity: High
+        likely_causes:
+          - cause: İş mili sürücüsü arızalı
+            parts: [CN-5003]
+            weight: 0.4
+          - cause: İş mili motoru sargı arızası
+            parts: [CN-5002]
+            weight: 0.3
+          - cause: Enkoder sinyali kayıp
+            parts: [GN-9019]
+            weight: 0.3
+      - code: C-503
+        description: Takım bağlanamıyor
+        severity: High
+        likely_causes:
+          - cause: Takım bağlama silindiri kaçırıyor
+            parts: [CN-5004]
+            weight: 0.45
+          - cause: Pens tutucu (çekme pimi) aşınmış
+            parts: [CN-5005]
+            weight: 0.35
+          - cause: Hava basıncı yetersiz
+            parts: []
+            weight: 0.2
+      - code: C-504
+        description: Takım değiştirme zaman aşımı
+        severity: Medium
+        likely_causes:
+          - cause: Takım magazini motoru arızalı
+            parts: [CN-5007]
+            weight: 0.4
+          - cause: Takım değiştirici kolu hizasız
+            parts: [CN-5006]
+            weight: 0.3
+          - cause: Yaklaşım sensörü arızalı
+            parts: [GN-9004]
+            weight: 0.3
+      - code: C-505
+        description: X ekseni servo alarmı
+        severity: High
+        likely_causes:
+          - cause: Eksen servo sürücüsü arızalı
+            parts: [CN-5009]
+            weight: 0.35
+          - cause: Eksen servo motoru arızalı
+            parts: [CN-5008]
+            weight: 0.3
+          - cause: Bilyalı vida zorlanıyor (yağlama eksik)
+            parts: []
+            weight: 0.35
+      - code: C-506
+        description: Y ekseni servo alarmı
+        severity: High
+        likely_causes:
+          - cause: Eksen servo sürücüsü arızalı
+            parts: [CN-5009]
+            weight: 0.35
+          - cause: Eksen servo motoru arızalı
+            parts: [CN-5008]
+            weight: 0.3
+          - cause: Lineer kızak arabası hasarlı
+            parts: [CN-5011]
+            weight: 0.35
+      - code: C-507
+        description: Z ekseni konum sapması
+        severity: High
+        likely_causes:
+          - cause: Bilyalı vida somunu boşluk yapmış
+            parts: [CN-5010]
+            weight: 0.5
+          - cause: Enkoder arızalı
+            parts: [GN-9019]
+            weight: 0.3
+          - cause: Eksen kalibrasyonu bozuk
+            parts: []
+            weight: 0.2
+      - code: C-508
+        description: Eksen limit switch tetiklendi
+        severity: Medium
+        likely_causes:
+          - cause: Limit switch arızalı
+            parts: [CN-5012]
+            weight: 0.5
+          - cause: Program hatası, eksen sınırı aşıldı
+            parts: []
+            weight: 0.5
+      - code: C-509
+        description: Merkezi yağlama basıncı düşük
+        severity: Medium
+        likely_causes:
+          - cause: Merkezi yağlama pompası arızalı
+            parts: [CN-5013]
+            weight: 0.45
+          - cause: Yağlama dağıtım bloğu tıkalı
+            parts: [CN-5014]
+            weight: 0.3
+          - cause: Yağlama yağı bitmiş
+            parts: []
+            weight: 0.25
+      - code: C-510
+        description: Soğutma sıvısı seviyesi düşük
+        severity: Low
+        likely_causes:
+          - cause: Soğutma sıvısı eksilmiş
+            parts: [CN-5016]
+            weight: 0.7
+          - cause: Seviye sensörü arızalı
+            parts: [GN-9004]
+            weight: 0.3
+      - code: C-511
+        description: Soğutma sıvısı pompası aşırı akım
+        severity: Medium
+        likely_causes:
+          - cause: Soğutma sıvısı pompası arızalı
+            parts: [CN-5015]
+            weight: 0.6
+          - cause: Pompa emişine talaş girmiş
+            parts: []
+            weight: 0.4
+      - code: C-512
+        description: Talaş konveyörü sıkıştı
+        severity: Low
+        likely_causes:
+          - cause: Konveyöre uzun talaş sarmış
+            parts: []
+            weight: 0.6
+          - cause: Talaş konveyörü motoru arızalı
+            parts: [CN-5017]
+            weight: 0.4
+      - code: C-513
+        description: Kapı emniyet kilidi hatası
+        severity: Medium
+        likely_causes:
+          - cause: Kapı emniyet kilidi arızalı
+            parts: [CN-5018]
+            weight: 0.6
+          - cause: Kapı hizası bozuk
+            parts: []
+            weight: 0.4
+      - code: C-514
+        description: CNC kontrol ünitesi batarya zayıf
+        severity: Low
+        likely_causes:
+          - cause: Kontrol ünitesi bataryası bitmek üzere
+            parts: [CN-5019]
+            weight: 1.0
+      - code: C-515
+        description: Takım ölçme probu hatası
+        severity: Medium
+        likely_causes:
+          - cause: Takım boy ölçme probu arızalı
+            parts: [CN-5023]
+            weight: 0.5
+          - cause: Prob üzerinde talaş veya sıvı birikmiş
+            parts: []
+            weight: 0.5
+      - code: C-516
+        description: Hidrolik ünite basınç düşük
+        severity: Medium
+        likely_causes:
+          - cause: Basınç şalteri arızalı
+            parts: [CN-5022]
+            weight: 0.4
+          - cause: Hidrolik yağ seviyesi düşük
+            parts: [GN-9002]
+            weight: 0.35
+          - cause: Hidrolik filtre tıkalı
+            parts: [GN-9015]
+            weight: 0.25
+      - code: C-517
+        description: Eksen körüklerinde yırtılma
+        severity: Low
+        likely_causes:
+          - cause: Hava körüğü seti yırtılmış
+            parts: [CN-5021]
+            weight: 1.0
+  - code: P-200
+    name: Yatay Akışlı Paketleme Makinası
+    category: Paketleme Makinası
+    warranty_months: 18
+    components: [kaynak çeneleri, termo kafa, film çekme ünitesi, kesme bıçağı, fotosel, konveyör, servo sistem]
+    error_codes:
+      - code: P-201
+        description: Kaynak sıcaklığı set değerine ulaşmıyor
+        severity: High
+        likely_causes:
+          - cause: Isıtıcı rezistans yanmış
+            parts: [PK-2001]
+            weight: 0.5
+          - cause: Termokupl arızalı
+            parts: [PK-2002]
+            weight: 0.3
+          - cause: Sıcaklık kontrol cihazı arızalı
+            parts: [PK-2003]
+            weight: 0.2
+      - code: P-202
+        description: Kaynak sıcaklığı aşırı yüksek
+        severity: Critical
+        likely_causes:
+          - cause: Sıcaklık kontrol cihazı arızalı
+            parts: [PK-2003]
+            weight: 0.5
+          - cause: Termokupl yerinden çıkmış
+            parts: [PK-2002]
+            weight: 0.5
+      - code: P-203
+        description: Paket kaynağı açılıyor
+        severity: Medium
+        likely_causes:
+          - cause: Kaynak çenesi teflon bandı yıpranmış
+            parts: [PK-2004]
+            weight: 0.45
+          - cause: Kaynak sıcaklığı düşük ayarlanmış
+            parts: []
+            weight: 0.3
+          - cause: Kaynak çenesi hizası bozuk
+            parts: [PK-2005]
+            weight: 0.25
+      - code: P-204
+        description: Film kopması
+        severity: Medium
+        likely_causes:
+          - cause: Film bobin freni sıkı
+            parts: [PK-2010]
+            weight: 0.4
+          - cause: Film çekme kayışı aşınmış
+            parts: [PK-2008]
+            weight: 0.35
+          - cause: Film kalitesi uygun değil
+            parts: []
+            weight: 0.25
+      - code: P-205
+        description: Renk işareti okunamıyor
+        severity: Medium
+        likely_causes:
+          - cause: Fotosel kirli veya ayarı bozuk
+            parts: []
+            weight: 0.55
+          - cause: Fotosel arızalı
+            parts: [PK-2011]
+            weight: 0.45
+      - code: P-206
+        description: Kesme hatası (paket ayrılmıyor)
+        severity: Medium
+        likely_causes:
+          - cause: Bıçak körelmiş
+            parts: [PK-2006]
+            weight: 0.6
+          - cause: Bıçak tutucu gevşemiş
+            parts: [PK-2007]
+            weight: 0.4
+      - code: P-207
+        description: Film çekme motoru alarmı
+        severity: High
+        likely_causes:
+          - cause: Film çekme motoru arızalı
+            parts: [PK-2009]
+            weight: 0.5
+          - cause: Frekans invertörü arızalı
+            parts: [GN-9018]
+            weight: 0.3
+          - cause: Film yolu sıkışmış
+            parts: []
+            weight: 0.2
+      - code: P-208
+        description: Konveyör durdu
+        severity: Medium
+        likely_causes:
+          - cause: Konveyör tahrik motoru arızalı
+            parts: [PK-2013]
+            weight: 0.4
+          - cause: Zincir ve dişli aşınmış
+            parts: [PK-2023]
+            weight: 0.3
+          - cause: Konveyör bandı kaymış
+            parts: [PK-2012]
+            weight: 0.3
+      - code: P-209
+        description: Pnömatik basınç düşük
+        severity: Medium
+        likely_causes:
+          - cause: Hava şartlandırıcısı filtresi tıkalı
+            parts: [GN-9017]
+            weight: 0.4
+          - cause: Pnömatik valf kaçırıyor
+            parts: [PK-2015]
+            weight: 0.35
+          - cause: Hat basıncı düşük
+            parts: []
+            weight: 0.25
+      - code: P-210
+        description: Vakum oluşmuyor
+        severity: Low
+        likely_causes:
+          - cause: Vakum vantuzları yıpranmış
+            parts: [PK-2017]
+            weight: 0.5
+          - cause: Vakum jeneratörü tıkalı
+            parts: [PK-2016]
+            weight: 0.5
+      - code: P-211
+        description: Kaynak çenesi servo alarmı
+        severity: High
+        likely_causes:
+          - cause: Servo sürücü arızalı
+            parts: [PK-2019]
+            weight: 0.4
+          - cause: Servo motor arızalı
+            parts: [PK-2018]
+            weight: 0.35
+          - cause: Enkoder kablosu hasarlı
+            parts: [GN-9019]
+            weight: 0.25
+      - code: P-212
+        description: Tartı sapması (gramaj hatası)
+        severity: Medium
+        likely_causes:
+          - cause: Tartı hücresi kalibrasyonu bozuk
+            parts: []
+            weight: 0.6
+          - cause: Tartı hücresi arızalı
+            parts: [PK-2020]
+            weight: 0.4
+      - code: P-213
+        description: Etiket baskı kalitesi bozuk
+        severity: Low
+        likely_causes:
+          - cause: Etiket yazıcı kafası kirli
+            parts: []
+            weight: 0.6
+          - cause: Etiket yazıcı kafası aşınmış
+            parts: [PK-2021]
+            weight: 0.4
+      - code: P-214
+        description: Koruma kapağı açık
+        severity: Medium
+        likely_causes:
+          - cause: Kapak emniyet switch'i arızalı
+            parts: [PK-2022]
+            weight: 0.5
+          - cause: Kapak tam kapanmıyor
+            parts: []
+            weight: 0.5
+      - code: P-215
+        description: Pnömatik silindir pozisyona gelmiyor
+        severity: Medium
+        likely_causes:
+          - cause: Pnömatik silindir keçesi kaçırıyor
+            parts: [PK-2014]
+            weight: 0.5
+          - cause: Silindir sensörü arızalı
+            parts: [GN-9004]
+            weight: 0.5
+      - code: P-216
+        description: Acil stop devrede
+        severity: Low
+        likely_causes:
+          - cause: Acil stop butonu basılı bırakılmış
+            parts: []
+            weight: 0.6
+          - cause: Acil stop butonu arızalı
+            parts: [GN-9007]
+            weight: 0.4
+parts:
+  - part_no: GN-9001
+    name: Kompresör yağı 5 L (sentetik)
+    price: 2450.0
+    compatible_models: [X-100]
+  - part_no: GN-9002
+    name: Hidrolik yağ HLP 46, 20 L
+    price: 3900.0
+    compatible_models: [X-300, H-500]
+  - part_no: GN-9003
+    name: Endüstriyel gres 400 g
+    price: 385.0
+    compatible_models: &id001 [X-100, X-300, H-500, P-200]
+  - part_no: GN-9004
+    name: Endüktif yaklaşım sensörü M12
+    price: 1250.0
+    compatible_models: [X-300, H-500, P-200]
+  - part_no: GN-9005
+    name: Basınç transmitteri 0-400 bar
+    price: 4600.0
+    compatible_models: [X-100, X-300, H-500]
+  - part_no: GN-9006
+    name: Sıcaklık sensörü PT100
+    price: 980.0
+    compatible_models: [X-100, X-300, H-500]
+  - part_no: GN-9007
+    name: Acil stop butonu
+    price: 640.0
+    compatible_models: *id001
+  - part_no: GN-9008
+    name: Güvenlik rölesi
+    price: 3150.0
+    compatible_models: *id001
+  - part_no: GN-9009
+    name: Kontaktör 32 A
+    price: 1480.0
+    compatible_models: *id001
+  - part_no: GN-9010
+    name: Termik röle 25-32 A
+    price: 1120.0
+    compatible_models: *id001
+  - part_no: GN-9011
+    name: 24 V DC güç kaynağı 10 A
+    price: 2780.0
+    compatible_models: *id001
+  - part_no: GN-9012
+    name: PLC dijital giriş kartı 16 kanal
+    price: 6900.0
+    compatible_models: *id001
+  - part_no: GN-9013
+    name: Operatör paneli 7 inç dokunmatik
+    price: 18500.0
+    compatible_models: *id001
+  - part_no: GN-9014
+    name: Pano soğutma fanı
+    price: 890.0
+    compatible_models: *id001
+  - part_no: GN-9015
+    name: Hidrolik dönüş filtresi elemanı
+    price: 1340.0
+    compatible_models: [X-300, H-500]
+  - part_no: GN-9016
+    name: Hava filtresi elemanı
+    price: 720.0
+    compatible_models: [X-100, P-200]
+  - part_no: GN-9017
+    name: Pnömatik şartlandırıcı (filtre-regülatör)
+    price: 2350.0
+    compatible_models: [X-100, P-200]
+  - part_no: GN-9018
+    name: Frekans invertörü 7,5 kW
+    price: 24800.0
+    compatible_models: [X-100, P-200]
+  - part_no: GN-9019
+    name: Enkoder 1024 ppr
+    price: 5400.0
+    compatible_models: [H-500, P-200]
+  - part_no: GN-9020
+    name: Bakım kiti, genel (conta ve O-ring seti)
+    price: 960.0
+    compatible_models: *id001
+  - part_no: KP-1001
+    name: Hava emiş filtresi
+    price: 690.0
+    compatible_models: [X-100]
+  - part_no: KP-1002
+    name: Yağ filtresi
+    price: 540.0
+    compatible_models: [X-100]
+  - part_no: KP-1003
+    name: Yağ separatör elemanı
+    price: 2850.0
+    compatible_models: [X-100]
+  - part_no: KP-1004
+    name: Emiş valfi tamir takımı
+    price: 3400.0
+    compatible_models: [X-100]
+  - part_no: KP-1005
+    name: Emiş valfi komple
+    price: 9800.0
+    compatible_models: [X-100]
+  - part_no: KP-1006
+    name: Minimum basınç valfi
+    price: 4200.0
+    compatible_models: [X-100]
+  - part_no: KP-1007
+    name: Termostatik yağ valfi
+    price: 3650.0
+    compatible_models: [X-100]
+  - part_no: KP-1008
+    name: Yağ soğutucu radyatör
+    price: 14200.0
+    compatible_models: [X-100]
+  - part_no: KP-1009
+    name: Soğutma fanı motoru
+    price: 7900.0
+    compatible_models: [X-100]
+  - part_no: KP-1010
+    name: Tahrik kayışı seti
+    price: 1850.0
+    compatible_models: [X-100]
+  - part_no: KP-1011
+    name: Kayış gerdirme mekanizması
+    price: 2650.0
+    compatible_models: [X-100]
+  - part_no: KP-1012
+    name: Vida bloğu rulman seti
+    price: 11500.0
+    compatible_models: [X-100]
+  - part_no: KP-1013
+    name: Vida bloğu (revizyonlu)
+    price: 68500.0
+    compatible_models: [X-100]
+  - part_no: KP-1014
+    name: Ana motor 22 kW
+    price: 42000.0
+    compatible_models: [X-100]
+  - part_no: KP-1015
+    name: Yıldız-üçgen kontaktör seti
+    price: 4100.0
+    compatible_models: [X-100]
+  - part_no: KP-1016
+    name: Selenoid valf 24 V
+    price: 1950.0
+    compatible_models: [X-100]
+  - part_no: KP-1017
+    name: Otomatik kondens tahliye valfi
+    price: 2300.0
+    compatible_models: [X-100]
+  - part_no: KP-1018
+    name: Emniyet valfi 13 bar
+    price: 1250.0
+    compatible_models: [X-100]
+  - part_no: KP-1019
+    name: Kontrol ünitesi ana kartı
+    price: 16800.0
+    compatible_models: [X-100]
+  - part_no: KP-1020
+    name: Yağ seviye göstergesi
+    price: 420.0
+    compatible_models: [X-100]
+  - part_no: KP-1021
+    name: Çek valf
+    price: 1650.0
+    compatible_models: [X-100]
+  - part_no: KP-1022
+    name: Basınç anahtarı
+    price: 1380.0
+    compatible_models: [X-100]
+  - part_no: KP-1023
+    name: Motor rulman seti
+    price: 3200.0
+    compatible_models: [X-100]
+  - part_no: KP-1024
+    name: Yağ hortumu takımı
+    price: 1150.0
+    compatible_models: [X-100]
+  - part_no: KP-1025
+    name: Titreşim takozu seti
+    price: 780.0
+    compatible_models: [X-100]
+  - part_no: HP-3001
+    name: Hidrolik pompa conta seti
+    price: 1850.0
+    compatible_models: [X-300]
+  - part_no: HP-3002
+    name: Hidrolik pompa (pistonlu, revizyonlu)
+    price: 48500.0
+    compatible_models: [X-300]
+  - part_no: HP-3003
+    name: Pompa kaplini ve lastiği
+    price: 1450.0
+    compatible_models: [X-300]
+  - part_no: HP-3004
+    name: Ana silindir keçe takımı
+    price: 6200.0
+    compatible_models: [X-300]
+  - part_no: HP-3005
+    name: Silindir mili krom kaplama hizmeti
+    price: 9500.0
+    compatible_models: [X-300]
+  - part_no: HP-3006
+    name: Basınç emniyet valfi
+    price: 5600.0
+    compatible_models: [X-300]
+  - part_no: HP-3007
+    name: Oransal basınç valfi
+    price: 14800.0
+    compatible_models: [X-300]
+  - part_no: HP-3008
+    name: Yön kontrol valfi 4/3
+    price: 8900.0
+    compatible_models: [X-300]
+  - part_no: HP-3009
+    name: Valf bobini 24 V DC
+    price: 950.0
+    compatible_models: [X-300, H-500]
+  - part_no: HP-3010
+    name: Pilot çek valf
+    price: 3300.0
+    compatible_models: [X-300]
+  - part_no: HP-3011
+    name: Hidrolik akümülatör membranı
+    price: 4700.0
+    compatible_models: [X-300]
+  - part_no: HP-3012
+    name: Yağ soğutucu eşanjör
+    price: 16500.0
+    compatible_models: [X-300]
+  - part_no: HP-3013
+    name: Emiş süzgeci
+    price: 880.0
+    compatible_models: [X-300]
+  - part_no: HP-3014
+    name: Hidrolik hortum takımı (yüksek basınç)
+    price: 3900.0
+    compatible_models: [X-300]
+  - part_no: HP-3015
+    name: Doğrusal cetvel (pozisyon sensörü)
+    price: 12400.0
+    compatible_models: [X-300]
+  - part_no: HP-3016
+    name: Işık perdesi (verici-alıcı seti)
+    price: 21500.0
+    compatible_models: [X-300]
+  - part_no: HP-3017
+    name: Kızak aşınma plakası seti
+    price: 7300.0
+    compatible_models: [X-300]
+  - part_no: HP-3018
+    name: Kalıp bağlama civatası seti
+    price: 1150.0
+    compatible_models: [X-300]
+  - part_no: HP-3019
+    name: Yağ seviye şamandırası
+    price: 1050.0
+    compatible_models: [X-300]
+  - part_no: HP-3020
+    name: Ana motor 30 kW
+    price: 52000.0
+    compatible_models: [X-300]
+  - part_no: HP-3021
+    name: İki el kumanda ünitesi
+    price: 6800.0
+    compatible_models: [X-300]
+  - part_no: HP-3022
+    name: Tabla yağlama pompası
+    price: 4300.0
+    compatible_models: [X-300]
+  - part_no: HP-3023
+    name: Basınç göstergesi (manometre)
+    price: 650.0
+    compatible_models: [X-300]
+  - part_no: HP-3024
+    name: Kontrol kartı (pres)
+    price: 17900.0
+    compatible_models: [X-300]
+  - part_no: CN-5001
+    name: İş mili rulman seti
+    price: 28500.0
+    compatible_models: [H-500]
+  - part_no: CN-5002
+    name: İş mili motoru
+    price: 86000.0
+    compatible_models: [H-500]
+  - part_no: CN-5003
+    name: İş mili sürücüsü
+    price: 38500.0
+    compatible_models: [H-500]
+  - part_no: CN-5004
+    name: Takım bağlama silindiri
+    price: 11200.0
+    compatible_models: [H-500]
+  - part_no: CN-5005
+    name: Pens tutucu (çekme pimi) seti
+    price: 2400.0
+    compatible_models: [H-500]
+  - part_no: CN-5006
+    name: Takım değiştirici kol
+    price: 19800.0
+    compatible_models: [H-500]
+  - part_no: CN-5007
+    name: Takım magazini motoru
+    price: 9600.0
+    compatible_models: [H-500]
+  - part_no: CN-5008
+    name: Eksen servo motoru
+    price: 34500.0
+    compatible_models: [H-500]
+  - part_no: CN-5009
+    name: Eksen servo sürücüsü
+    price: 27800.0
+    compatible_models: [H-500]
+  - part_no: CN-5010
+    name: Bilyalı vida somunu
+    price: 15400.0
+    compatible_models: [H-500]
+  - part_no: CN-5011
+    name: Lineer kızak arabası
+    price: 8700.0
+    compatible_models: [H-500]
+  - part_no: CN-5012
+    name: Eksen limit switch
+    price: 780.0
+    compatible_models: [H-500]
+  - part_no: CN-5013
+    name: Merkezi yağlama pompası
+    price: 6400.0
+    compatible_models: [H-500]
+  - part_no: CN-5014
+    name: Yağlama dağıtım bloğu
+    price: 1850.0
+    compatible_models: [H-500]
+  - part_no: CN-5015
+    name: Soğutma sıvısı pompası
+    price: 5200.0
+    compatible_models: [H-500]
+  - part_no: CN-5016
+    name: Soğutma sıvısı konsantresi 20 L
+    price: 2900.0
+    compatible_models: [H-500]
+  - part_no: CN-5017
+    name: Talaş konveyörü motoru
+    price: 8100.0
+    compatible_models: [H-500]
+  - part_no: CN-5018
+    name: Kapı emniyet kilidi
+    price: 2650.0
+    compatible_models: [H-500]
+  - part_no: CN-5019
+    name: CNC kontrol ünitesi bataryası
+    price: 450.0
+    compatible_models: [H-500]
+  - part_no: CN-5020
+    name: Spindle soğutucu (chiller) fanı
+    price: 2100.0
+    compatible_models: [H-500]
+  - part_no: CN-5021
+    name: Hava körüğü seti (eksen koruma)
+    price: 3600.0
+    compatible_models: [H-500]
+  - part_no: CN-5022
+    name: Hidrolik ünite basınç şalteri
+    price: 1700.0
+    compatible_models: [H-500]
+  - part_no: CN-5023
+    name: Takım boy ölçme probu
+    price: 14600.0
+    compatible_models: [H-500]
+  - part_no: PK-2001
+    name: Termo kafa ısıtıcı rezistansı
+    price: 1650.0
+    compatible_models: [P-200]
+  - part_no: PK-2002
+    name: Termokupl J tipi
+    price: 420.0
+    compatible_models: [P-200]
+  - part_no: PK-2003
+    name: Sıcaklık kontrol cihazı
+    price: 2800.0
+    compatible_models: [P-200]
+  - part_no: PK-2004
+    name: Kaynak çenesi teflon bandı
+    price: 260.0
+    compatible_models: [P-200]
+  - part_no: PK-2005
+    name: Kaynak çenesi komple
+    price: 9800.0
+    compatible_models: [P-200]
+  - part_no: PK-2006
+    name: Bıçak (kesme)
+    price: 1350.0
+    compatible_models: [P-200]
+  - part_no: PK-2007
+    name: Bıçak tutucu
+    price: 2100.0
+    compatible_models: [P-200]
+  - part_no: PK-2008
+    name: Film çekme kayışı
+    price: 1900.0
+    compatible_models: [P-200]
+  - part_no: PK-2009
+    name: Film çekme motoru
+    price: 11500.0
+    compatible_models: [P-200]
+  - part_no: PK-2010
+    name: Film bobin fren balatası
+    price: 680.0
+    compatible_models: [P-200]
+  - part_no: PK-2011
+    name: Fotosel (renk işareti okuyucu)
+    price: 4800.0
+    compatible_models: [P-200]
+  - part_no: PK-2012
+    name: Konveyör bandı
+    price: 6700.0
+    compatible_models: [P-200]
+  - part_no: PK-2013
+    name: Konveyör tahrik motoru
+    price: 8900.0
+    compatible_models: [P-200]
+  - part_no: PK-2014
+    name: Pnömatik silindir Ø32
+    price: 2250.0
+    compatible_models: [P-200]
+  - part_no: PK-2015
+    name: Pnömatik valf 5/2
+    price: 1850.0
+    compatible_models: [P-200]
+  - part_no: PK-2016
+    name: Vakum jeneratörü
+    price: 2700.0
+    compatible_models: [P-200]
+  - part_no: PK-2017
+    name: Vakum vantuz seti
+    price: 520.0
+    compatible_models: [P-200]
+  - part_no: PK-2018
+    name: Servo motor (kaynak çenesi)
+    price: 23800.0
+    compatible_models: [P-200]
+  - part_no: PK-2019
+    name: Servo sürücü
+    price: 19500.0
+    compatible_models: [P-200]
+  - part_no: PK-2020
+    name: Tartı hücresi (load cell)
+    price: 5300.0
+    compatible_models: [P-200]
+  - part_no: PK-2021
+    name: Etiket yazıcı kafası
+    price: 12800.0
+    compatible_models: [P-200]
+  - part_no: PK-2022
+    name: Koruma kapağı emniyet switch'i
+    price: 890.0
+    compatible_models: [P-200]
+  - part_no: PK-2023
+    name: Zincir ve dişli seti
+    price: 3400.0
+    compatible_models: [P-200]
