@@ -12,5 +12,9 @@ public class Machine
 
     public DateOnly SoldAt { get; set; }           
     public DateOnly? InstalledAt { get; set; }   
-    public string ProductionBatch { get; set; } = null!;  
+    public string ProductionBatch { get; set; } = null!;
+
+    public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
+    public ICollection<ServiceRecord> ServiceRecords { get; set; } = new List<ServiceRecord>();
+    public ICollection<WarrantyClaim> WarrantyClaims { get; set; } = new List<WarrantyClaim>();
 }

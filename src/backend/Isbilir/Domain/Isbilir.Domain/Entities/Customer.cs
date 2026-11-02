@@ -15,4 +15,6 @@ public class Customer
     public Dealer Dealer { get; set; } = null!;
 
     public ICollection<Machine> Machines { get; set; } = new List<Machine>();
+
+    public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
 }

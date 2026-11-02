@@ -7,4 +7,6 @@ public class Dealer
     public string Region { get; set; } = null!;
 
     public ICollection<Customer> Customers { get; set; } = new List<Customer>();
+
+    public ICollection<AppUser> Users { get; set; } = new List<AppUser>();
 }

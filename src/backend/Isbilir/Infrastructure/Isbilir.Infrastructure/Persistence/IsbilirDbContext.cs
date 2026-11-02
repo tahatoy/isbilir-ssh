@@ -15,6 +15,11 @@ public class IsbilirDbContext : DbContext
     public DbSet<Machine> Machines => Set<Machine>();
     public DbSet<ErrorCode> ErrorCodes => Set<ErrorCode>();
     public DbSet<Part> Parts => Set<Part>();
+    public DbSet<AppUser> Users => Set<AppUser>();
+    public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<ServiceRecord> ServiceRecords => Set<ServiceRecord>();
+    public DbSet<ServiceRecordPart> ServiceRecordParts => Set<ServiceRecordPart>();
+    public DbSet<WarrantyClaim> WarrantyClaims => Set<WarrantyClaim>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

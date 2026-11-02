@@ -22,6 +22,35 @@ namespace Isbilir.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Isbilir.Domain.Entities.AppUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("DealerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Department")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DealerId");
+
+                    b.ToTable("Users", (string)null);
+                });
+
             modelBuilder.Entity("Isbilir.Domain.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -204,6 +233,194 @@ namespace Isbilir.Infrastructure.Migrations
                     b.ToTable("Parts");
                 });
 
+            modelBuilder.Entity("Isbilir.Domain.Entities.ServiceRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActionTaken")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Diagnosis")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<int?>("DurationMin")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ErrorCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<bool?>("FirstTimeFix")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SerialNo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Symptom")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("TechnicianId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClosedAt");
+
+                    b.HasIndex("SerialNo");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.HasIndex("TicketId");
+
+                    b.ToTable("ServiceRecords");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.ServiceRecordPart", b =>
+                {
+                    b.Property<int>("ServiceRecordId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PartNo")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("Qty")
+                        .HasColumnType("int");
+
+                    b.HasKey("ServiceRecordId", "PartNo");
+
+                    b.HasIndex("PartNo");
+
+                    b.ToTable("ServiceRecordParts", t =>
+                        {
+                            t.HasCheckConstraint("CK_ServiceRecordParts_Qty", "[Qty] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.Ticket", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AssignedTeam")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Category")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Channel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Priority")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("RawText")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("SerialNo")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("SerialNo");
+
+                    b.HasIndex("Status", "CreatedAt");
+
+                    b.ToTable("Tickets");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.WarrantyClaim", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AiReasoning")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("AiSuggestion")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DecidedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DecidedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Decision")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("SerialNo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("ServiceRecordId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DecidedById");
+
+                    b.HasIndex("Decision");
+
+                    b.HasIndex("SerialNo");
+
+                    b.HasIndex("ServiceRecordId");
+
+                    b.ToTable("WarrantyClaims");
+                });
+
             modelBuilder.Entity("MachineModelPart", b =>
                 {
                     b.Property<int>("CompatibleModelsId")
@@ -217,6 +434,16 @@ namespace Isbilir.Infrastructure.Migrations
                     b.HasIndex("CompatiblePartsPartNo");
 
                     b.ToTable("PartCompatibility", (string)null);
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.AppUser", b =>
+                {
+                    b.HasOne("Isbilir.Domain.Entities.Dealer", "Dealer")
+                        .WithMany("Users")
+                        .HasForeignKey("DealerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Dealer");
                 });
 
             modelBuilder.Entity("Isbilir.Domain.Entities.Customer", b =>
@@ -260,6 +487,96 @@ namespace Isbilir.Infrastructure.Migrations
                     b.Navigation("Model");
                 });
 
+            modelBuilder.Entity("Isbilir.Domain.Entities.ServiceRecord", b =>
+                {
+                    b.HasOne("Isbilir.Domain.Entities.Machine", "Machine")
+                        .WithMany("ServiceRecords")
+                        .HasForeignKey("SerialNo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Isbilir.Domain.Entities.AppUser", "Technician")
+                        .WithMany("ServiceRecords")
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Isbilir.Domain.Entities.Ticket", "Ticket")
+                        .WithMany("ServiceRecords")
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Machine");
+
+                    b.Navigation("Technician");
+
+                    b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.ServiceRecordPart", b =>
+                {
+                    b.HasOne("Isbilir.Domain.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartNo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Isbilir.Domain.Entities.ServiceRecord", "ServiceRecord")
+                        .WithMany("Parts")
+                        .HasForeignKey("ServiceRecordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Part");
+
+                    b.Navigation("ServiceRecord");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.Ticket", b =>
+                {
+                    b.HasOne("Isbilir.Domain.Entities.Customer", "Customer")
+                        .WithMany("Tickets")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Isbilir.Domain.Entities.Machine", "Machine")
+                        .WithMany("Tickets")
+                        .HasForeignKey("SerialNo")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Machine");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.WarrantyClaim", b =>
+                {
+                    b.HasOne("Isbilir.Domain.Entities.AppUser", "DecidedBy")
+                        .WithMany()
+                        .HasForeignKey("DecidedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Isbilir.Domain.Entities.Machine", "Machine")
+                        .WithMany("WarrantyClaims")
+                        .HasForeignKey("SerialNo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Isbilir.Domain.Entities.ServiceRecord", "ServiceRecord")
+                        .WithMany("WarrantyClaims")
+                        .HasForeignKey("ServiceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DecidedBy");
+
+                    b.Navigation("Machine");
+
+                    b.Navigation("ServiceRecord");
+                });
+
             modelBuilder.Entity("MachineModelPart", b =>
                 {
                     b.HasOne("Isbilir.Domain.Entities.MachineModel", null)
@@ -275,14 +592,32 @@ namespace Isbilir.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Isbilir.Domain.Entities.AppUser", b =>
+                {
+                    b.Navigation("ServiceRecords");
+                });
+
             modelBuilder.Entity("Isbilir.Domain.Entities.Customer", b =>
                 {
                     b.Navigation("Machines");
+
+                    b.Navigation("Tickets");
                 });
 
             modelBuilder.Entity("Isbilir.Domain.Entities.Dealer", b =>
                 {
                     b.Navigation("Customers");
+
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.Machine", b =>
+                {
+                    b.Navigation("ServiceRecords");
+
+                    b.Navigation("Tickets");
+
+                    b.Navigation("WarrantyClaims");
                 });
 
             modelBuilder.Entity("Isbilir.Domain.Entities.MachineModel", b =>
@@ -290,6 +625,18 @@ namespace Isbilir.Infrastructure.Migrations
                     b.Navigation("ErrorCodes");
 
                     b.Navigation("Machines");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.ServiceRecord", b =>
+                {
+                    b.Navigation("Parts");
+
+                    b.Navigation("WarrantyClaims");
+                });
+
+            modelBuilder.Entity("Isbilir.Domain.Entities.Ticket", b =>
+                {
+                    b.Navigation("ServiceRecords");
                 });
 #pragma warning restore 612, 618
         }
