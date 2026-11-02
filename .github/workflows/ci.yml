@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Adım: Repodaki kodları GitHub sunucusuna çek
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Adım: .NET ortamını kur 
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.x'
+
+      # 3. Adım: Solution dosyasını derle 
+      - name: Build solution
+        run: dotnet build Isbilir.sln
