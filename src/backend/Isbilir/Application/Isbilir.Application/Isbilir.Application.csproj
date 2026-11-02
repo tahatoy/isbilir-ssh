@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Domain\Isbilir.Domain\Isbilir.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
