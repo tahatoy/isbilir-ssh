@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Q3B8N/7mcPg=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\memol\\Desktop\\Kisisel_Projeler\\isbilir-ssh\\src\\backend\\Isbilir\\Presentation\\Isbilir.API\\Isbilir.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\memol\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.14\\microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "C:\\Users\\memol\\.nuget\\packages\\microsoft.openapi\\2.12.2\\microsoft.openapi.2.12.2.nupkg.sha512"
+  ],
+  "logs": []
+}

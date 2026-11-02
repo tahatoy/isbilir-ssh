@@ -1,0 +1,11 @@
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\bin\Debug\net10.0\Isbilir.Infrastructure.deps.json
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\bin\Debug\net10.0\Isbilir.Infrastructure.dll
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\bin\Debug\net10.0\Isbilir.Infrastructure.pdb
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\Isbilir.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\Isbilir.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\Isbilir.Infrastructure.AssemblyInfo.cs
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\Isbilir.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\Isbilir.Infrastructure.dll
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\refint\Isbilir.Infrastructure.dll
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\Isbilir.Infrastructure.pdb
+C:\Users\memol\Desktop\Kisisel_Projeler\isbilir-ssh\src\backend\Isbilir\Infrastructure\Isbilir.Infrastructure\obj\Debug\net10.0\ref\Isbilir.Infrastructure.dll
