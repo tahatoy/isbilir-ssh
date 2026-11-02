@@ -486,3 +486,5 @@ __pycache__/
 .venv/
 *.pyc
 .env
+# Seed önizleme çıktıları
+data/seed/out/
