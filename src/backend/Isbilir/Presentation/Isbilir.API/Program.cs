@@ -1,3 +1,4 @@
+using Isbilir.API.Auth;
 using Isbilir.Application;
 using Isbilir.Infrastructure;
 using Scalar.AspNetCore;
@@ -9,10 +10,11 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddKeycloakAuth(builder.Configuration, builder.Environment);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddProblemDetails();   
+builder.Services.AddProblemDetails();   // Hatalar standart RFC 9457 formatında döner
 
 var app = builder.Build();
 
@@ -21,11 +23,14 @@ app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();               
-    app.MapScalarApiReference();    
+    app.MapOpenApi().AllowAnonymous();               // /openapi/v1.json
+    app.MapScalarApiReference().AllowAnonymous();    // /scalar
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapControllers();
 
 app.Run();

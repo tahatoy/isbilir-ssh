@@ -1,15 +1,19 @@
 using Isbilir.Application.Common;
 using Isbilir.Application.Common.Interfaces;
+using Isbilir.Application.Common.Security;
 using Microsoft.EntityFrameworkCore;
 
 namespace Isbilir.Application.Features.Machines;
 
-public class MachineService(IApplicationDbContext db, TimeProvider clock) : IMachineService
+public class MachineService(IApplicationDbContext db, ICurrentUser currentUser, TimeProvider clock) : IMachineService
 {
     public async Task<MachineDetailDto?> GetBySerialNoAsync(string serialNo, CancellationToken ct)
     {
         // Sadece gereken kolonlar seçilir (projection); AsNoTracking: okuma sorgusu, değişiklik izleme yok.
+        // VisibleTo: bayi kullanıcısı başka bayinin makinasını göremez. Kayıt "yok" gibi döner (404),
+        // böylece başka bayilerin hangi seri numaralarına sahip olduğu da sızmaz.
         var row = await db.Machines.AsNoTracking()
+            .VisibleTo(currentUser)
             .Where(m => m.SerialNo == serialNo)
             .Select(m => new
             {
@@ -44,7 +48,7 @@ public class MachineService(IApplicationDbContext db, TimeProvider clock) : IMac
     public async Task<IReadOnlyList<ServiceHistoryItemDto>?> GetServiceHistoryAsync(
         string serialNo, int take, CancellationToken ct)
     {
-        if (!await db.Machines.AnyAsync(m => m.SerialNo == serialNo, ct)) return null;
+        if (!await db.Machines.VisibleTo(currentUser).AnyAsync(m => m.SerialNo == serialNo, ct)) return null;
 
         return await db.ServiceRecords.AsNoTracking()
             .Where(r => r.SerialNo == serialNo)

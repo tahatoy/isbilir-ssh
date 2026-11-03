@@ -1,25 +1,43 @@
 @host = http://localhost:5080
+# Token almak için: .\scripts\get-token.ps1 -Username demo.teknisyen  (panoya kopyalanır, aşağıya yapıştır)
+@token = BURAYA_TOKEN
 
-### Makina bilgisi ve garanti durumu (trend partisinden bir X-300)
+### Token olmadan -> 401
 GET {{host}}/api/machines/X300-2025-000001
+
+### Makina bilgisi ve garanti durumu (trend partisinden bir X-300, bayi 16'nın müşterisi)
+GET {{host}}/api/machines/X300-2025-000001
+Authorization: Bearer {{token}}
 
 ### Servis geçmişi (son 5 kayıt)
 GET {{host}}/api/machines/X300-2025-000001/service-history?take=5
+Authorization: Bearer {{token}}
 
 ### Olmayan makina -> 404
 GET {{host}}/api/machines/YOK-0000
+Authorization: Bearer {{token}}
 
 ### X-300 ile uyumlu, stokta olan parçalar
 GET {{host}}/api/parts?modelCode=X-300&inStockOnly=true
+Authorization: Bearer {{token}}
 
 ### Parça arama (ad içinde "conta")
 GET {{host}}/api/parts?q=conta
+Authorization: Bearer {{token}}
 
 ### Tek parça
 GET {{host}}/api/parts/HP-3001
+Authorization: Bearer {{token}}
 
 ### X-300 hata kodları
 GET {{host}}/api/models/X-300/error-codes
+Authorization: Bearer {{token}}
 
-### Tek hata kodu
-GET {{host}}/api/models/X-300/error-codes/E-204
+### ---------- Bayi filtresi testi: token'ı demo.bayi (bayi 1) ile al ----------
+### Kendi bayisinin müşterisine ait makina -> 200
+GET {{host}}/api/machines/X300-2022-000019
+Authorization: Bearer {{token}}
+
+### Başka bayinin (bayi 16) makinası -> 404
+GET {{host}}/api/machines/X300-2025-000001
+Authorization: Bearer {{token}}

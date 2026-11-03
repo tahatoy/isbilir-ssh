@@ -488,3 +488,6 @@ __pycache__/
 .env
 # Seed önizleme çıktıları
 data/seed/out/
+
+# Keycloak realm dosyası (demo şifreleri içerir)
+infra/keycloak/import/*.json
