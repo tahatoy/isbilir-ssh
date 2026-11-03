@@ -1,9 +1,10 @@
+using Isbilir.Application.Common.Interfaces;
 using Isbilir.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Isbilir.Infrastructure.Persistence;
 
-public class IsbilirDbContext : DbContext
+public class IsbilirDbContext : DbContext, IApplicationDbContext
 {
     public IsbilirDbContext(DbContextOptions<IsbilirDbContext> options) : base(options)
     {
