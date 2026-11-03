@@ -43,3 +43,32 @@ DEALERS_PER_REGION = {
     "Marmara": 6, "Ege": 4, "İç Anadolu": 3, "Akdeniz": 3,
     "Karadeniz": 2, "Güneydoğu Anadolu": 1, "Doğu Anadolu": 1,
 }
+
+# ---------------------------------------------------------------- Adım 1.5c: operasyon verisi
+# Veri setinin "bugünü": talepler bu tarihe kadar üretilir.
+DATA_END = date(2026, 10, 31)
+
+# Makina başına aylık ortalama arıza olasılığı (model bazında)
+MONTHLY_FAILURE_RATE = {"X-100": 0.075, "X-300": 0.085, "H-500": 0.07, "P-200": 0.08}
+
+# Mevsimsel desen: yaz aylarında aşırı ısınma hataları artar
+SUMMER_MONTHS = {6, 7, 8}
+SUMMER_CODES = {"K-101", "E-201", "C-501", "P-202"}
+SUMMER_MULTIPLIER = 3.0
+
+# Gizli trend: TREND_BATCH partisindeki X-300'lerde bu tarihten itibaren ek pompa contası arızası
+TREND_START = date(2026, 5, 1)
+TREND_CODE = "E-204"
+TREND_CAUSE = "Hidrolik pompa contası aşınmış"
+TREND_EXTRA_MONTHLY_RATE = 0.22
+
+# Arızaya bağlı olmayan talepler (toplam talep sayısına oranı)
+SPARE_PART_TICKET_SHARE = 0.06
+COMPLAINT_TICKET_SHARE = 0.03
+
+# Son günlerde gelen talepler henüz sınıflandırılmamış olur (AI'ın işi)
+UNCLASSIFIED_LAST_DAYS = 10
+# Son günlerde açılan servis kayıtları henüz kapanmamış olur
+OPEN_RECORD_LAST_DAYS = 12
+# Son haftalardaki garanti talepleri karar bekler
+PENDING_WARRANTY_LAST_DAYS = 21

@@ -94,7 +94,9 @@ def build_reference_data(catalog: dict) -> dict:
          "description": e["description"], "severity": e["severity"]}
         for m in catalog["models"] for e in m["error_codes"]
     ]
-    parts = [{"part_no": p["part_no"], "name": p["name"], "price": p["price"]}
+    stock_rng = random.Random(cfg.SEED + 7)
+    parts = [{"part_no": p["part_no"], "name": p["name"], "price": p["price"],
+              "stock_qty": 0 if stock_rng.random() < 0.08 else stock_rng.randint(1, 60)}
              for p in catalog["parts"]]
     compatibility = [{"part_no": p["part_no"], "model_id": model_id[m]}
                      for p in catalog["parts"] for m in p["compatible_models"]]

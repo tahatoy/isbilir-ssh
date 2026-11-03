@@ -16,7 +16,6 @@ import yaml
 CATALOG = Path(__file__).with_name("catalog.yaml")
 SEVERITIES = {"Low", "Medium", "High", "Critical"}
 
-
 def validate(catalog: dict) -> list[str]:
     errors: list[str] = []
     parts = {}
