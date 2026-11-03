@@ -29,6 +29,11 @@ public class IsbilirDbContext : DbContext, IApplicationDbContext
     public DbSet<ApprovalRequest> ApprovalRequests => Set<ApprovalRequest>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
+    // Bilgi (RAG)
+    public DbSet<Document> Documents => Set<Document>();
+    public DbSet<DocumentAllowedRole> DocumentAllowedRoles => Set<DocumentAllowedRole>();
+    public DbSet<DocumentChunk> DocumentChunks => Set<DocumentChunk>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Configurations klasöründeki tüm IEntityTypeConfiguration sınıflarını uygular.

@@ -20,6 +20,9 @@ public interface IApplicationDbContext
     DbSet<WarrantyClaim> WarrantyClaims { get; }
     DbSet<ApprovalRequest> ApprovalRequests { get; }
     DbSet<AuditLog> AuditLogs { get; }
+    DbSet<Document> Documents { get; }
+    DbSet<DocumentAllowedRole> DocumentAllowedRoles { get; }
+    DbSet<DocumentChunk> DocumentChunks { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
