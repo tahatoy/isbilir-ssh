@@ -1,0 +1,74 @@
+{
+  "split": "dev",
+  "k": 5,
+  "reports": [
+    {
+      "mode": "vector",
+      "n": 70,
+      "recall_at_k": 1.0,
+      "mrr": 0.87,
+      "by_kind": {
+        "code": {
+          "n": 26,
+          "recall_at_k": 1.0,
+          "mrr": 0.837
+        },
+        "doc": {
+          "n": 8,
+          "recall_at_k": 1.0,
+          "mrr": 0.875
+        },
+        "natural": {
+          "n": 16,
+          "recall_at_k": 1.0,
+          "mrr": 0.833
+        },
+        "symptom": {
+          "n": 20,
+          "recall_at_k": 1.0,
+          "mrr": 0.942
+        }
+      },
+      "p50_latency_ms": 329,
+      "failures": []
+    },
+    {
+      "mode": "hybrid_code",
+      "n": 70,
+      "recall_at_k": 0.986,
+      "mrr": 0.931,
+      "by_kind": {
+        "code": {
+          "n": 26,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "doc": {
+          "n": 8,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "natural": {
+          "n": 16,
+          "recall_at_k": 0.938,
+          "mrr": 0.804
+        },
+        "symptom": {
+          "n": 20,
+          "recall_at_k": 1.0,
+          "mrr": 0.917
+        }
+      },
+      "p50_latency_ms": 21,
+      "failures": [
+        {
+          "id": "natural-P-202",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2024-04.md | Kaynak çenesi teflon bandı değişim periyodu"
+        }
+      ]
+    }
+  ],
+  "leak_failures": []
+}

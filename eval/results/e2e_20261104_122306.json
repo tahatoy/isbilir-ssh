@@ -1,0 +1,57 @@
+[
+  {
+    "step": "tickets.list",
+    "ok": true,
+    "detail": "200, toplam sınıflandırılmamış: 66"
+  },
+  {
+    "step": "tickets.classify",
+    "ok": true,
+    "detail": "#3563: Malfunction/High -> Saha Servis - Ege, seri=X300-2025-000042 (customer_fleet), kod=E-204, maliyet=$0.0007984"
+  },
+  {
+    "step": "tickets.preview",
+    "ok": true,
+    "detail": "{\"category\": \"Malfunction\", \"priority\": \"High\", \"prioritySource\": \"error_code_severity\", \"assignedTeam\": \"Saha Servis - Merkez\", \"serialNo\": \"X300-2025-000001\", \"errorCode\": \"E-204\"}"
+  },
+  {
+    "step": "assistant.chat",
+    "ok": false,
+    "detail": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.6.4\",\"title\":\"Dış servis kullanılamıyor\",\"status\":503,\"detail\":\"AI servisi hata döndürdü (500): Internal Server Error\",\"traceId\":\"00-8af170eee1983ce8c1c64e816477d07c-5ae14377bd168991-00\"}"
+  },
+  {
+    "step": "agent.draft_part_order",
+    "ok": false,
+    "detail": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.6.4\",\"title\":\"Dış servis kullanılamıyor\",\"status\":503,\"detail\":\"AI servisi hata döndürdü (500): Internal Server Error\",\"traceId\":\"00-14a62c59548dc870cbfd20c8eda229c9-61b71c6ac51347e4-00\"}"
+  },
+  {
+    "step": "approvals.incompatible_part_rejected",
+    "ok": true,
+    "detail": "422"
+  },
+  {
+    "step": "authz.dealer_other_machine",
+    "ok": true,
+    "detail": "bayi 1 -> X300-2025-000001: 404"
+  },
+  {
+    "step": "authz.dealer_cannot_decide_warranty",
+    "ok": true,
+    "detail": "403"
+  },
+  {
+    "step": "warranty.list",
+    "ok": true,
+    "detail": "bekleyen: 5"
+  },
+  {
+    "step": "warranty.assess",
+    "ok": true,
+    "detail": "#1958: Approved (llm) - Servis kaydında kontrol kartı arızası nedeniyle kart değişimi yapılmış olup, garanti süresi devam etmektedir ve herhangi bir kapsam dışı kullanım hatası belirti"
+  },
+  {
+    "step": "warranty.only_specialist_decides",
+    "ok": true,
+    "detail": "403"
+  }
+]

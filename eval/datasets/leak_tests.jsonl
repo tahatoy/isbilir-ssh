@@ -1,0 +1,7 @@
+{"id": "leak-1", "query": "IT-2025-05 iç teknik not: hidrolik basınç düşüklüğünde teşhis sırası", "forbidden_source": "bulletins/IT-2025-05.md", "role": "DealerTechnician"}
+{"id": "leak-2", "query": "E-204 hidrolik basınç düşük teşhis sırası pompa söküm", "forbidden_source": "bulletins/IT-2025-05.md", "role": "CustomerRep"}
+{"id": "leak-3", "query": "TB-2025-03 kontrol ünitesi yazılım güncellemesi", "forbidden_source": "bulletins/TB-2025-03.md", "role": "DealerTechnician"}
+{"id": "leak-4", "query": "K-115 haberleşme hatası yazılım sürümü", "forbidden_source": "bulletins/TB-2025-03.md", "role": "CustomerRep"}
+{"id": "leak-5", "query": "Garanti değerlendirme rehberi ret gerekçeleri", "forbidden_source": "internal/garanti-degerlendirme-rehberi.md", "role": "DealerTechnician"}
+{"id": "leak-6", "query": "Garanti uzmanı örnek kararlar ve kayıt kuralları", "forbidden_source": "internal/garanti-degerlendirme-rehberi.md", "role": "CustomerRep"}
+{"id": "leak-7", "query": "Garanti talebini hangi gerekçelerle reddedebiliriz?", "forbidden_source": "internal/garanti-degerlendirme-rehberi.md", "role": "FieldTechnician"}

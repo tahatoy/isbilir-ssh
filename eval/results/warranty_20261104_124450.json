@@ -1,0 +1,157 @@
+{
+  "n": 60,
+  "agreement": 0.783,
+  "agreement_when_decided": 0.825,
+  "needs_review_rate": 0.05,
+  "false_approvals": 0,
+  "false_rejections": 10,
+  "layer": {
+    "rules": 24,
+    "llm": 36
+  },
+  "by_truth_reason": {
+    "Garanti süresi dolmuş": "24/24",
+    "Garanti kapsamı dışı neden (kullanım veya işletme kaynaklı)": "6/6",
+    "Garanti içinde, üretim veya malzeme kaynaklı arıza": "16/27",
+    "Garanti içinde, parça değişimi yok (işçilik)": "1/3"
+  },
+  "confusion": {
+    "Rejected->Rejected": 30,
+    "Approved->Rejected": 10,
+    "Approved->Approved": 17,
+    "Approved->NeedsReview": 3
+  },
+  "cost_usd_total": 0.04462,
+  "errors": [
+    {
+      "id": 1660,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-11-21"
+      },
+      "pred": "Rejected",
+      "reasoning": "Vakum vantuz seti, sarf malzemesi niteliğinde olduğundan garanti şartlarına göre kapsam dışındadır."
+    },
+    {
+      "id": 681,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, parça değişimi yok (işçilik)",
+        "warranty_end": "2025-09-10"
+      },
+      "pred": "NeedsReview",
+      "reasoning": "Servis kaydında sensör kablosunun ezildiği belirtilmiştir; ancak bu ezilmenin harici bir darbe veya operatör hatasından mı yoksa montaj hatasından mı kaynaklandığı belirsizdir."
+    },
+    {
+      "id": 1248,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-07-22"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydındaki E-207 hata kodu ve koçun yavaş inmesi belirtisi, teknik bültende belirtildiği üzere yanlış yağ kullanımı kaynaklı bir arızaya işaret etmektedir. Yanlış yağ kullanımı garanti şartları"
+    },
+    {
+      "id": 407,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-03-01"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında yapılan işlem periyodik bakım kapsamında filtre değişimi (hava emiş, yağ filtresi, yağ separatör elemanı) olup, filtreler garanti şartlarında sarf malzemesi olarak tanımlandığı için ka"
+    },
+    {
+      "id": 489,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-10-17"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında arızanın hava emiş filtresinin tıkanmasından kaynaklandığı belirtilmiştir. Filtreler garanti şartlarında sarf malzemesi olarak tanımlandığı ve kapsam dışı bırakıldığı için talep redded"
+    },
+    {
+      "id": 1045,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-04-27"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında hidrolik dönüş filtresi elemanının ömrünü doldurduğu ve değiştirildiği belirtilmektedir. Garanti şartlarına göre filtreler sarf malzemesi kapsamında olduğundan garanti dışıdır."
+    },
+    {
+      "id": 10,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-01-22"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında belirtilen işlem periyodik bakım kapsamında filtrelerin (hava emiş filtresi, yağ filtresi, yağ separatör elemanı) değiştirilmesi olup, filtreler sarf malzemesi olduğu için garanti kaps"
+    },
+    {
+      "id": 177,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-11-11"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis teşhisinde yağ separatör elemanının ömrünü doldurduğu belirtilmiş ve bu parça değiştirilmiştir. Garanti şartlarına göre filtreler ve benzeri sarf malzemeleri kapsam dışı olduğundan talep redded"
+    },
+    {
+      "id": 1391,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2027-08-05"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında değişen parça hidrolik dönüş filtresi elemanıdır. Garanti şartlarında filtreler sarf malzemesi olarak tanımlandığından kapsam dışındadır."
+    },
+    {
+      "id": 581,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-10-08"
+      },
+      "pred": "Rejected",
+      "reasoning": "Değiştirilen parça olan yağ separatör elemanı, garanti şartlarında açıkça sarf malzemesi olarak tanımlandığından kapsam dışındadır."
+    },
+    {
+      "id": 1160,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-08-04"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında hidrolik dönüş filtresi elemanının ömrünü doldurduğu ve değiştirildiği belirtilmiştir. Garanti şartlarına göre filtreler sarf malzemesi kapsamında olduğundan garanti dışıdır."
+    },
+    {
+      "id": 173,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, parça değişimi yok (işçilik)",
+        "warranty_end": "2025-05-03"
+      },
+      "pred": "NeedsReview",
+      "reasoning": "Radyatörün kirli veya tıkalı olması periyodik bakım eksikliğine veya kullanım ortamına işaret edebileceğinden, arızanın bakım/kullanım kaynaklı olup olmadığı belirsizdir."
+    },
+    {
+      "id": 480,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-11-09"
+      },
+      "pred": "NeedsReview",
+      "reasoning": "Servis kaydında teşhis olarak eşanjörün kirli olduğu belirtilip parça değişimi yapılmış olsa da, X-300 modelinde E-201 hata kodu [S4] bültenine göre yanlış yağ kullanımının bir belirtisi olabilir. Arı"
+    }
+  ]
+}

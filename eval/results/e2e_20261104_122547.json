@@ -1,0 +1,57 @@
+[
+  {
+    "step": "tickets.list",
+    "ok": true,
+    "detail": "200, toplam sınıflandırılmamış: 65"
+  },
+  {
+    "step": "tickets.classify",
+    "ok": true,
+    "detail": "#3562: Malfunction/Low -> Saha Servis - Ege, seri=None (None), kod=K-116, maliyet=$0.0007809"
+  },
+  {
+    "step": "tickets.preview",
+    "ok": true,
+    "detail": "{\"category\": \"Malfunction\", \"priority\": \"High\", \"prioritySource\": \"error_code_severity\", \"assignedTeam\": \"Saha Servis - Merkez\", \"serialNo\": \"X300-2025-000001\", \"errorCode\": \"E-204\"}"
+  },
+  {
+    "step": "assistant.chat",
+    "ok": false,
+    "detail": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.6.4\",\"title\":\"Dış servis kullanılamıyor\",\"status\":503,\"detail\":\"AI servisi hata döndürdü (500): Internal Server Error\",\"traceId\":\"00-76f8ae7e315cd1437ce28848e152a325-34a18392c2aff5ea-00\"}"
+  },
+  {
+    "step": "agent.draft_part_order",
+    "ok": false,
+    "detail": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.6.4\",\"title\":\"Dış servis kullanılamıyor\",\"status\":503,\"detail\":\"AI servisi hata döndürdü (500): Internal Server Error\",\"traceId\":\"00-665cbb589d86bc51b3d7d736a6a18bf4-841fdd624959ac4b-00\"}"
+  },
+  {
+    "step": "approvals.incompatible_part_rejected",
+    "ok": true,
+    "detail": "422"
+  },
+  {
+    "step": "authz.dealer_other_machine",
+    "ok": true,
+    "detail": "bayi 1 -> X300-2025-000001: 404"
+  },
+  {
+    "step": "authz.dealer_cannot_decide_warranty",
+    "ok": true,
+    "detail": "403"
+  },
+  {
+    "step": "warranty.list",
+    "ok": true,
+    "detail": "bekleyen: 5"
+  },
+  {
+    "step": "warranty.assess",
+    "ok": true,
+    "detail": "#1958: Approved (llm) - Servis kaydında kontrol kartının arızalandığı ve değiştirildiği belirtilmiştir. Arıza, üretim veya malzeme kaynaklı elektronik bir soruna işaret ettiğinden ve h"
+  },
+  {
+    "step": "warranty.only_specialist_decides",
+    "ok": true,
+    "detail": "403"
+  }
+]

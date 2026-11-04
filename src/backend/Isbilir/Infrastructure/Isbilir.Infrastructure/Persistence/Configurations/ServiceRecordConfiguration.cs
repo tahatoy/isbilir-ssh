@@ -1,4 +1,5 @@
 using Isbilir.Domain.Entities;
+using Microsoft.Data.SqlTypes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,6 +17,11 @@ public class ServiceRecordConfiguration : IEntityTypeConfiguration<ServiceRecord
         builder.Property(r => r.ActionTaken).HasMaxLength(2000);
 
         builder.HasIndex(r => r.ClosedAt);
+
+        // Benzer arıza araması için vektör (shadow property). Python servisi kapanmış kayıtların
+        // belirti + teşhis + işlem metnini embed edip bu kolona yazar.
+        builder.Property<SqlVector<float>?>("CaseEmbedding")
+            .HasColumnType($"vector({DocumentChunkConfiguration.EmbeddingDimensions})");
 
         builder.HasOne(r => r.Ticket)
             .WithMany(t => t.ServiceRecords)

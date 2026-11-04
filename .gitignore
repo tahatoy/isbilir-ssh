@@ -491,3 +491,7 @@ data/seed/out/
 
 # Keycloak realm dosyası (demo şifreleri içerir)
 infra/keycloak/import/*.json
+
+scripts/dev/logs/
+scripts/dev/task.cmd
+data/.cache/

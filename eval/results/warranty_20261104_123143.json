@@ -1,0 +1,97 @@
+{
+  "n": 40,
+  "agreement": 0.825,
+  "agreement_when_decided": 0.846,
+  "needs_review_rate": 0.025,
+  "false_approvals": 0,
+  "false_rejections": 6,
+  "layer": {
+    "rules": 17,
+    "llm": 23
+  },
+  "by_truth_reason": {
+    "Garanti süresi dolmuş": "17/17",
+    "Garanti kapsamı dışı neden (kullanım veya işletme kaynaklı)": "3/3",
+    "Garanti içinde, üretim veya malzeme kaynaklı arıza": "11/17",
+    "Garanti içinde, parça değişimi yok (işçilik)": "2/3"
+  },
+  "confusion": {
+    "Rejected->Rejected": 20,
+    "Approved->Rejected": 6,
+    "Approved->Approved": 13,
+    "Approved->NeedsReview": 1
+  },
+  "cost_usd_total": 0.02812,
+  "errors": [
+    {
+      "id": 1573,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2027-09-12"
+      },
+      "pred": "Rejected",
+      "reasoning": "Yağ separatör elemanı sarf malzemesi sınıfına girdiği için garanti kapsamı dışındadır."
+    },
+    {
+      "id": 1319,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-08-26"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında arızanın tıkalı hava emiş filtresinden kaynaklandığı ve filtrenin değiştirildiği belirtilmiştir. Garanti şartlarına göre filtreler sarf malzemesi sınıfında yer aldığından kapsam dışınd"
+    },
+    {
+      "id": 395,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-10-20"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında yapılan işlemler periyodik bakım kapsamında hava emiş filtresi, yağ filtresi ve yağ separatör elemanı değişiminden ibarettir. Filtreler sarf malzemesi sınıfında yer aldığından garanti "
+    },
+    {
+      "id": 1267,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2027-05-05"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında arızanın tıkalı yağ filtresinden kaynaklandığı ve filtrenin değiştirildiği belirtilmiştir. Garanti şartlarına göre filtreler sarf malzemesi olarak tanımlandığından kapsam dışındadır [S"
+    },
+    {
+      "id": 62,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2025-02-12"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında hava şartlandırıcı filtresinin tıkandığı ve filtrenin değiştirildiği belirtilmiştir. Garanti şartlarına göre filtreler sarf malzemesi kapsamında olduğundan garanti dışıdır."
+    },
+    {
+      "id": 1660,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, üretim veya malzeme kaynaklı arıza",
+        "warranty_end": "2026-11-21"
+      },
+      "pred": "Rejected",
+      "reasoning": "Servis kaydında değiştirilen vakum vantuz seti sarf malzemesi niteliğinde olduğundan garanti kapsamı dışındadır."
+    },
+    {
+      "id": 681,
+      "truth": {
+        "decision": "Approved",
+        "reason": "Garanti içinde, parça değişimi yok (işçilik)",
+        "warranty_end": "2025-09-10"
+      },
+      "pred": "NeedsReview",
+      "reasoning": "Sensör kablosunun ezilmesi dış etken veya montaj kaynaklı olabileceğinden, arızanın tam kök nedeni belirsizdir ve inceleme gerektirir."
+    }
+  ]
+}

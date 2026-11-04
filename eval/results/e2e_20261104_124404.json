@@ -1,0 +1,72 @@
+[
+  {
+    "step": "tickets.list",
+    "ok": true,
+    "detail": "200, toplam sınıflandırılmamış: 63"
+  },
+  {
+    "step": "tickets.classify",
+    "ok": true,
+    "detail": "#3560: Malfunction/High -> Saha Servis - Marmara, seri=X300-2023-000060 (customer_fleet), kod=E-201, maliyet=$0.0008104"
+  },
+  {
+    "step": "tickets.preview",
+    "ok": true,
+    "detail": "{\"category\": \"Malfunction\", \"priority\": \"High\", \"prioritySource\": \"error_code_severity\", \"assignedTeam\": \"Saha Servis - Merkez\", \"serialNo\": \"X300-2025-000001\", \"errorCode\": \"E-204\"}"
+  },
+  {
+    "step": "assistant.chat",
+    "ok": true,
+    "detail": "6.2 sn, araçlar=['get_machine', 'search_manuals', 'find_similar_cases'], kaynak=2, maliyet=$0.004666"
+  },
+  {
+    "step": "agent.draft_part_order",
+    "ok": true,
+    "detail": "açılan onay: [2]"
+  },
+  {
+    "step": "approvals.four_eyes",
+    "ok": true,
+    "detail": "teknisyen kendi talebini onaylamaya çalıştı: 403"
+  },
+  {
+    "step": "approvals.manager_approve",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "step": "approvals.stock_reserved",
+    "ok": true,
+    "detail": "stok 43 -> 42"
+  },
+  {
+    "step": "approvals.incompatible_part_rejected",
+    "ok": true,
+    "detail": "422"
+  },
+  {
+    "step": "authz.dealer_other_machine",
+    "ok": true,
+    "detail": "bayi 1 -> X300-2025-000001: 404"
+  },
+  {
+    "step": "authz.dealer_cannot_decide_warranty",
+    "ok": true,
+    "detail": "403"
+  },
+  {
+    "step": "warranty.list",
+    "ok": true,
+    "detail": "bekleyen: 5"
+  },
+  {
+    "step": "warranty.assess",
+    "ok": true,
+    "detail": "#1958: Approved (llm) - Servis kaydında kontrol kartının arızalandığı belirtilmiş ve parça değişimi yapılarak sorun giderilmiştir. Herhangi bir kullanım hatası veya kapsam dışı durum t"
+  },
+  {
+    "step": "warranty.only_specialist_decides",
+    "ok": true,
+    "detail": "403"
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "split": "dev",
+  "k": 5,
+  "reports": [
+    {
+      "mode": "vector",
+      "n": 70,
+      "recall_at_k": 1.0,
+      "mrr": 0.87,
+      "by_kind": {
+        "code": {
+          "n": 26,
+          "recall_at_k": 1.0,
+          "mrr": 0.837
+        },
+        "doc": {
+          "n": 8,
+          "recall_at_k": 1.0,
+          "mrr": 0.875
+        },
+        "natural": {
+          "n": 16,
+          "recall_at_k": 1.0,
+          "mrr": 0.833
+        },
+        "symptom": {
+          "n": 20,
+          "recall_at_k": 1.0,
+          "mrr": 0.942
+        }
+      },
+      "p50_latency_ms": 322,
+      "failures": []
+    },
+    {
+      "mode": "hybrid_code",
+      "n": 70,
+      "recall_at_k": 0.957,
+      "mrr": 0.891,
+      "by_kind": {
+        "code": {
+          "n": 26,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "doc": {
+          "n": 8,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "natural": {
+          "n": 16,
+          "recall_at_k": 0.812,
+          "mrr": 0.658
+        },
+        "symptom": {
+          "n": 20,
+          "recall_at_k": 1.0,
+          "mrr": 0.892
+        }
+      },
+      "p50_latency_ms": 330,
+      "failures": [
+        {
+          "id": "natural-K-113",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > K-102: Yağ basıncı düşük"
+        },
+        {
+          "id": "natural-P-202",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2024-04.md | Kaynak çenesi teflon bandı değişim periyodu"
+        },
+        {
+          "id": "natural-P-204",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > P-203: Paket kaynağı açılıyor"
+        }
+      ]
+    }
+  ],
+  "leak_failures": []
+}

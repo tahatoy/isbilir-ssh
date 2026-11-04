@@ -1,0 +1,44 @@
+{
+  "split": "dev",
+  "n": 60,
+  "category_accuracy": 1.0,
+  "category": {
+    "Malfunction": {
+      "support": 32,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Warranty": {
+      "support": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "SparePart": {
+      "support": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Complaint": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "priority_accuracy": 1.0,
+  "priority_source": {
+    "error_code_severity": 45,
+    "category_rule": 15
+  },
+  "error_code_accuracy": 1.0,
+  "serial_in_text_exact": 1.0,
+  "serial_inferred_precision": 1.0,
+  "serial_inferred_count": 9,
+  "cost_usd_total": 0.04871,
+  "latency_ms_p50": 940,
+  "confusion": {},
+  "errors": []
+}
