@@ -23,6 +23,8 @@ const can = computed(() => {
     assistant: has('FieldTechnician', 'DealerTechnician', 'SshManager', 'SystemAdmin', 'WarrantySpecialist', 'CustomerRep'),
     approvals: true,
     warranty: has('WarrantySpecialist', 'SshManager', 'SystemAdmin', 'FieldTechnician', 'DealerTechnician'),
+    reports: has('SshManager', 'SystemAdmin'),
+    serviceReport: has('FieldTechnician', 'DealerTechnician', 'SshManager', 'SystemAdmin'),
   }
 })
 </script>
@@ -42,6 +44,9 @@ const can = computed(() => {
         <RouterLink v-if="can.assistant" to="/assistant">Teşhis asistanı</RouterLink>
         <RouterLink to="/approvals">Onaylar</RouterLink>
         <RouterLink v-if="can.warranty" to="/warranty">Garanti</RouterLink>
+        <RouterLink v-if="can.serviceReport" to="/service-report">Sesli rapor</RouterLink>
+        <RouterLink v-if="can.reports" to="/analytics">Analiz</RouterLink>
+        <RouterLink v-if="can.reports" to="/reports">Rapor</RouterLink>
       </nav>
       <div class="user" v-if="me">
         <div>

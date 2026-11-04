@@ -10,7 +10,7 @@ Vue (5173) ──Keycloak PKCE──► .NET API ──► SQL Server
                                 │  ▲
                  X-Internal-Key │  │ kullanıcının KENDİ token'ı (araçlar)
                                 ▼  │
-                          Python AI servisi (8000) ──► Gemini / Ollama
+                          Python AI servisi (8765) ──► Gemini / Ollama
 ```
 
 - **Yetki tek yerde (.NET).** Agent'ın araçları veritabanına doğrudan gitmez; .NET API'sine isteği yapan
@@ -38,7 +38,7 @@ Vue (5173) ──Keycloak PKCE──► .NET API ──► SQL Server
 ## Çalıştırma
 
 ```
-scripts\dev\start-services.cmd        # API (5090), AI servisi (8000), Vue (5173) arka planda
+scripts\dev\start-services.cmd        # API (5090), AI servisi (8765), Vue (5173) arka planda
 scripts\dev\stop-services.cmd
 ```
 Visual Studio'dan çalıştırıyorsanız API 5080'de açılır; Vue için `src/web/.env.local` içinde `VITE_API_URL` ayarlanır.

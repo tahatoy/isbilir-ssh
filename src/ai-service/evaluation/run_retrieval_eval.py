@@ -31,6 +31,7 @@ from common.gemini import get_gemini
 from retrieval.search import FULLTEXT_ERRORS, MODES, search
 
 DATASETS = EVAL_ROOT / "datasets"
+BASELINE = EVAL_ROOT / "baseline.json"
 RESULTS = EVAL_ROOT / "results"
 
 
@@ -110,6 +111,11 @@ def main() -> None:
     parser.add_argument("--leaks-only", action="store_true")
     parser.add_argument("--fulltext-weight", type=float, default=None,
                         help="RRF'de tam metin ağırlığı (yalnızca --split dev üzerinde ayarlayın)")
+    parser.add_argument("--subset", type=int, default=None,
+                        help="Hızlı alt küme: her türden eşit sayıda, toplam yaklaşık N soru (PR kontrolü için 30)")
+    parser.add_argument("--baseline", action="store_true",
+                        help="eval/baseline.json ile karşılaştır: bir metrik 3 puandan fazla düşerse çıkış 1")
+    parser.add_argument("--write-baseline", action="store_true", help="Bu çalıştırmayı yeni referans olarak kaydet")
     parser.add_argument("--min-recall", type=float, default=None, help="hybrid_code Recall@k bu değerin altındaysa çıkış 1")
     args = parser.parse_args()
 
@@ -123,6 +129,10 @@ def main() -> None:
     items = load_jsonl(DATASETS / "retrieval_gold.jsonl")
     if args.split != "all":
         items = [it for it in items if it["split"] == args.split]
+    if args.subset:
+        kinds = sorted({it["kind"] for it in items})
+        per_kind = max(1, args.subset // len(kinds))
+        items = [it for kind in kinds for it in [x for x in items if x["kind"] == kind][:per_kind]]
     print(f"{len(items)} soru ({args.split}) değerlendiriliyor...")
 
     weights = None
@@ -152,6 +162,27 @@ def main() -> None:
           f"(ücretsiz). Not: önbellekten gelen sorgularda p50 süresi API gecikmesini içermez.")
 
     exit_code = 1 if leak_failures else 0
+    key = f"{args.split}{'_subset' + str(args.subset) if args.subset else ''}"
+    if args.write_baseline:
+        data = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else {}
+        data[key] = {r["mode"]: {"recall_at_k": r["recall_at_k"], "mrr": r["mrr"]} for r in reports}
+        BASELINE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Referans kaydedildi: {BASELINE} [{key}]")
+    if args.baseline:
+        ref = json.loads(BASELINE.read_text(encoding="utf-8")).get(key, {}) if BASELINE.exists() else {}
+        if not ref:
+            print(f"Referans bulunamadı ({key}); önce --write-baseline ile kaydedin.")
+        for r in reports:
+            base = ref.get(r["mode"])
+            if not base:
+                continue
+            for metric in ("recall_at_k", "mrr"):
+                drop = base[metric] - r[metric]
+                if drop > 0.03:
+                    print(f"GERİLEME: {r['mode']} {metric} {base[metric]:.3f} -> {r[metric]:.3f} (-{drop:.3f})")
+                    exit_code = 1
+        if exit_code == 0 and ref:
+            print("Referansa göre gerileme yok (eşik: 3 puan).")
     if args.min_recall is not None:
         main_report = next((r for r in reports if r["mode"] == "hybrid_code"), None)
         if main_report and main_report["recall_at_k"] < args.min_recall:

@@ -40,6 +40,8 @@ def get_settings() -> Settings:
     # Uyarılar (yeniden deneme, düşülen yöntemler) terminalde görünsün. Root logger'da zaten bir
     # handler varsa (uvicorn vb.) basicConfig hiçbir şey yapmaz.
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    for noisy in ("google_genai.models", "httpx"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
 
     def required(name: str) -> str:
         value = os.getenv(name)

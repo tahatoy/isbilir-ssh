@@ -1,0 +1,30 @@
+{
+  "test_subset30": {
+    "hybrid_code": {
+      "recall_at_k": 0.964,
+      "mrr": 0.882
+    }
+  },
+  "test": {
+    "vector": {
+      "recall_at_k": 0.98,
+      "mrr": 0.825
+    },
+    "fulltext": {
+      "recall_at_k": 0.872,
+      "mrr": 0.702
+    },
+    "hybrid": {
+      "recall_at_k": 0.966,
+      "mrr": 0.83
+    },
+    "hybrid_code": {
+      "recall_at_k": 0.966,
+      "mrr": 0.847
+    },
+    "hybrid_code+rerank": {
+      "recall_at_k": 0.986,
+      "mrr": 0.962
+    }
+  }
+}

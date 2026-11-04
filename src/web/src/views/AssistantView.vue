@@ -80,6 +80,9 @@ const toolLabel = {
               <span v-for="a in m.reply.approvals" :key="a.id"> #{{ a.id }} {{ label(a.type) }} — {{ a.summary }}</span>
               <RouterLink to="/approvals"> (Onaylar)</RouterLink>
             </div>
+            <div v-if="Object.keys(m.reply.masked ?? {}).length" class="badge info" style="margin-bottom:4px">
+              KVKK: {{ Object.entries(m.reply.masked).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ') }} modele maskeli gönderildi
+            </div>
             <div v-if="m.reply.citations.length">
               <strong>Kaynaklar</strong>
               <ol class="sources">

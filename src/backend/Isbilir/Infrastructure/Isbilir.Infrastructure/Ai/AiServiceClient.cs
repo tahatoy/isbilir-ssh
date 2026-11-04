@@ -21,11 +21,22 @@ public class AiServiceClient(HttpClient http, AiServiceOptions options) : IAiSer
     public Task<WarrantyAiResult> AssessWarrantyAsync(WarrantyAiInput input, CancellationToken ct) =>
         PostAsync<WarrantyAiResult>("/warranty/assess", input, null, ct);
 
-    private async Task<T> PostAsync<T>(string path, object body, string? userToken, CancellationToken ct)
+    public Task<VoiceAiResult> VoiceReportAsync(VoiceAiRequest request, CancellationToken ct) =>
+        PostAsync<VoiceAiResult>("/voice/report", request, null, ct);
+
+    public Task<AnalyticsAiResult> AnalyticsAskAsync(string question, CancellationToken ct) =>
+        PostAsync<AnalyticsAiResult>("/analytics/ask", new { question }, null, ct);
+
+    public Task<JsonElement> GetAsync(string path, CancellationToken ct) => SendAsync<JsonElement>(HttpMethod.Get, path, null, null, ct);
+
+    private Task<T> PostAsync<T>(string path, object body, string? userToken, CancellationToken ct) =>
+        SendAsync<T>(HttpMethod.Post, path, body, userToken, ct);
+
+    private async Task<T> SendAsync<T>(HttpMethod method, string path, object? body, string? userToken, CancellationToken ct)
     {
-        using var message = new HttpRequestMessage(HttpMethod.Post, options.BaseUrl + path)
+        using var message = new HttpRequestMessage(method, options.BaseUrl + path)
         {
-            Content = JsonContent.Create(body, body.GetType(), options: Json),
+            Content = body is null ? null : JsonContent.Create(body, body.GetType(), options: Json),
         };
         if (!string.IsNullOrEmpty(options.InternalKey)) message.Headers.Add("X-Internal-Key", options.InternalKey);
         if (userToken is not null) message.Headers.Add("X-User-Token", userToken);

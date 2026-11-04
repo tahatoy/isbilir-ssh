@@ -23,11 +23,15 @@ from agent.loop import run_agent
 from common.config import get_settings
 from common.llm import LlmQuotaExceeded
 from warranty.assess import assess_claim
+from analytics.ask import ask as analytics_ask
+from analytics.clusters import cluster_causes
+from analytics.trends import detect_trends
+from voice.report import build_report
 from rag.answer import answer_question
 from retrieval.search import MODES, search
 from retrieval.similar_cases import find_similar_cases
 
-app = FastAPI(title="İşbilir AI Servisi", version="0.3.0")
+app = FastAPI(title="İşbilir AI Servisi", version="0.5.0")
 
 Role = Literal["CustomerRep", "FieldTechnician", "DealerTechnician", "WarrantySpecialist", "SshManager",
                "SystemAdmin"]
@@ -45,6 +49,7 @@ class UserContext(BaseModel):
     user_id: str
     role: Role
     dealer_id: int | None = None
+    department: str | None = None
 
 
 class SearchRequest(BaseModel):
@@ -146,7 +151,8 @@ def agent_chat(req: AgentRequest, x_user_token: str | None = Header(default=None
         raise HTTPException(400, "x-user-token başlığı gerekli (araçlar kullanıcının yetkisiyle çalışır).")
     try:
         result = run_agent(req.message, [t.model_dump() for t in req.history], req.user.role, req.user.dealer_id,
-                           x_user_token, serial_no=req.serial_no, ticket_id=req.ticket_id)
+                           x_user_token, serial_no=req.serial_no, ticket_id=req.ticket_id,
+                           user_id=req.user.user_id, department=req.user.department)
     except LlmQuotaExceeded as exc:
         raise HTTPException(503, str(exc)) from exc
     return {
@@ -159,6 +165,8 @@ def agent_chat(req: AgentRequest, x_user_token: str | None = Header(default=None
         "steps": result.steps,
         "stopped_reason": result.stopped_reason,
         "warnings": result.warnings,
+        "masked": result.masked,
+        "trace_id": result.trace_id,
     }
 
 
@@ -191,3 +199,50 @@ def warranty_assess(claim: WarrantyClaimInput) -> dict:
         "usage": result.usage.__dict__,
         "warnings": result.warnings,
     }
+
+
+# ---------------------------------------------------------------- Faz 5: sesli rapor ve yönetici analizi
+class VoiceReportRequest(BaseModel):
+    transcript: str | None = Field(default=None, max_length=8000)
+    audio_b64: str | None = Field(default=None, max_length=14_000_000)   # ~10 MB ses
+    mime_type: str = "audio/webm"
+    serial_no: str | None = None
+
+
+@app.post("/voice/report", dependencies=[Depends(verify_internal_key)])
+def voice_report(req: VoiceReportRequest) -> dict:
+    import base64
+    audio = base64.b64decode(req.audio_b64) if req.audio_b64 else None
+    try:
+        r = build_report(req.transcript, audio, req.mime_type, req.serial_no)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except LlmQuotaExceeded as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return {"transcript": r.transcript, "form": r.form, "usage": r.usage.__dict__, "stt_provider": r.stt_provider,
+            "warnings": r.warnings, "masked": r.masked}
+
+
+class AnalyticsRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=1000)
+
+
+@app.post("/analytics/ask", dependencies=[Depends(verify_internal_key)])
+def analytics_question(req: AnalyticsRequest) -> dict:
+    try:
+        r = analytics_ask(req.question)
+    except LlmQuotaExceeded as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return {"question": r.question, "sql": r.sql, "explanation": r.explanation, "columns": r.columns,
+            "rows": r.rows[:200], "row_count": len(r.rows), "answer": r.answer, "error": r.error,
+            "attempts": r.attempts, "usage": r.usage.__dict__, "latency_ms": r.latency_ms}
+
+
+@app.get("/analytics/trends", dependencies=[Depends(verify_internal_key)])
+def analytics_trends(months: int = 8) -> dict:
+    return {"alerts": [a.__dict__ for a in detect_trends(months=months)]}
+
+
+@app.get("/analytics/clusters", dependencies=[Depends(verify_internal_key)])
+def analytics_clusters(months: int = 12) -> dict:
+    return {"clusters": [c.__dict__ for c in cluster_causes(months=months)[:25]]}

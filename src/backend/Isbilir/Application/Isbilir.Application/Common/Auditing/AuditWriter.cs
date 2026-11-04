@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Isbilir.Application.Common.Ai;
 using Isbilir.Application.Common.Interfaces;
+using Isbilir.Application.Common.Privacy;
 using Isbilir.Domain.Entities;
 
 namespace Isbilir.Application.Common.Auditing;
@@ -10,8 +11,8 @@ namespace Isbilir.Application.Common.Auditing;
 /// <summary>
 /// Her AI işlemini (soru, kaynaklar, araç çağrıları, token, maliyet) audit log'a yazar.
 /// Kayıtlar yalnızca eklenir; DbContext güncelleme/silmeyi engeller.
-/// Prompt'un kendisi yerine SHA-256 özeti saklanır: aynı sorunun tekrarı izlenebilir ama içerik
-/// (kişisel veri olabilir) log'a düşmez. Kısaltılmış metin Faz 4'te KVKK maskelemesinden sonra yazılacak.
+/// Prompt'un SHA-256 özeti ve KVKK maskesinden geçmiş hali (en fazla 4000 karakter) saklanır; ham kişisel veri
+/// log'a düşmez.
 /// </summary>
 public class AuditWriter(IApplicationDbContext db, TimeProvider clock)
 {
@@ -25,7 +26,7 @@ public class AuditWriter(IApplicationDbContext db, TimeProvider clock)
             UserId = userId,
             Action = action,
             PromptHash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(prompt))),
-            MaskedPrompt = null,
+            MaskedPrompt = Truncate(new PiiMasker().Mask(prompt), 4000),
             SourcesUsed = sources is null ? null : JsonSerializer.Serialize(sources, Json),
             ToolCalls = toolCalls is null ? null : JsonSerializer.Serialize(toolCalls, Json),
             Model = usage.Model.Length > 50 ? usage.Model[..50] : usage.Model,
@@ -37,4 +38,6 @@ public class AuditWriter(IApplicationDbContext db, TimeProvider clock)
             CreatedAt = clock.GetUtcNow().UtcDateTime,
         });
     }
+
+    private static string Truncate(string s, int max) => s.Length > max ? s[..max] : s;
 }

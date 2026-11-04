@@ -75,6 +75,19 @@ def main() -> None:
         if ab:
             print("\n--- Asistan cevabı ---\n" + ab["answer"][:1500] + "\n----------------------\n")
 
+    # ---------------------------------------------------------------- 2b. KVKK maskeleme
+    if not args.skip_llm:
+        k = tech.post("/api/assistant/chat", json={
+            "message": "Müşteri 0532 123 45 67 numarasından aradı, e-postası ahmet@ornek.com.tr. E-204 dedi, ilk ne kontrol edilmeli?",
+            "serialNo": serial})
+        kb = k.json() if k.status_code == 200 else {}
+        check("privacy.masking", k.status_code == 200 and {"TELEFON", "EPOSTA"} <= set(kb.get("masked", {})),
+              f"maskelenen: {kb.get('masked')}, trace: {kb.get('traceId')}" if kb else k.text[:300])
+        p = rep.post("/api/tickets/classify-preview", json={
+            "rawText": "Merhaba, X300-2025-000001 E-204 veriyor. Bana 0532 123 45 67'den ulaşın. TC: 10000000146", "customerId": None})
+        notes = p.json().get("notes", []) if p.status_code == 200 else []
+        check("privacy.masking_classification", any(n.startswith("KVKK") for n in notes), "; ".join(notes)[:200])
+
     # ---------------------------------------------------------------- 3. onay akışı
     part = mgr.get("/api/parts/HP-3001").json()
     stock_before = part["stockQty"]

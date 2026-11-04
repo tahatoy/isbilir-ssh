@@ -1,0 +1,44 @@
+{
+  "split": "test",
+  "k": 5,
+  "reports": [
+    {
+      "mode": "hybrid_code",
+      "n": 28,
+      "recall_at_k": 0.964,
+      "mrr": 0.882,
+      "by_kind": {
+        "code": {
+          "n": 7,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "doc": {
+          "n": 7,
+          "recall_at_k": 1.0,
+          "mrr": 0.929
+        },
+        "natural": {
+          "n": 7,
+          "recall_at_k": 0.857,
+          "mrr": 0.671
+        },
+        "symptom": {
+          "n": 7,
+          "recall_at_k": 1.0,
+          "mrr": 0.929
+        }
+      },
+      "p50_latency_ms": 361,
+      "failures": [
+        {
+          "id": "natural-K-101",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 1. Genel Bilgiler"
+        }
+      ]
+    }
+  ],
+  "leak_failures": []
+}

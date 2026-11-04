@@ -16,4 +16,6 @@ public record AssistantReplyDto(
     int OutputTokens,
     decimal CostUsd,
     int LatencyMs,
-    int Steps);
+    int Steps,
+    IReadOnlyDictionary<string, int> Masked,
+    string? TraceId);

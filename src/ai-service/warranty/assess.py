@@ -14,6 +14,7 @@ import json
 from dataclasses import dataclass, field
 
 from common.llm import ChatUsage, get_chat_model
+from privacy.pii import PiiMasker
 from retrieval.search import search
 
 SUGGESTIONS = ("Approved", "Rejected", "NeedsReview")
@@ -57,7 +58,8 @@ def assess_claim(claim: dict) -> WarrantyAssessment:
         "değişen_parçalar": claim.get("parts", []), "servis_tarihi": claim.get("service_date"),
         "garanti_bitiş": claim.get("warranty_end"),
     }
-    prompt = (f"<servis_kaydı>\n{json.dumps(record, ensure_ascii=False)}\n</servis_kaydı>\n\n"
+    masker = PiiMasker()   # servis notlarında müşteri adı/telefonu geçebilir: modele maskeli gider
+    prompt = (f"<servis_kaydı>\n{masker.mask(json.dumps(record, ensure_ascii=False))}\n</servis_kaydı>\n\n"
               f"<garanti_şartları>\n{sources}\n</garanti_şartları>")
 
     chat = get_chat_model()
@@ -80,7 +82,7 @@ def assess_claim(claim: dict) -> WarrantyAssessment:
     cited = [refs[c] for c in data.get("citations", []) if c in refs]
     return WarrantyAssessment(
         suggestion=suggestion,
-        reasoning=str(data.get("reasoning") or "Gerekçe üretilemedi."),
+        reasoning=masker.unmask(str(data.get("reasoning") or "Gerekçe üretilemedi.")),
         misuse_indicators=[str(x) for x in data.get("misuse_indicators", [])][:5],
         citations=[{"source_path": h.source_path, "section_path": h.section_path} for h in cited],
         usage=result.usage, warnings=warnings)

@@ -1,0 +1,82 @@
+[
+  {
+    "step": "tickets.list",
+    "ok": true,
+    "detail": "200, toplam sınıflandırılmamış: 60"
+  },
+  {
+    "step": "tickets.classify",
+    "ok": true,
+    "detail": "#3557: Warranty/Normal -> Saha Servis - Ege, seri=P200-2025-000021 (customer_fleet), kod=P-209, maliyet=$0.0008179"
+  },
+  {
+    "step": "tickets.preview",
+    "ok": true,
+    "detail": "{\"category\": \"Malfunction\", \"priority\": \"High\", \"prioritySource\": \"error_code_severity\", \"assignedTeam\": \"Saha Servis - Merkez\", \"serialNo\": \"X300-2025-000001\", \"errorCode\": \"E-204\"}"
+  },
+  {
+    "step": "assistant.chat",
+    "ok": true,
+    "detail": "7.3 sn, araçlar=['get_machine', 'get_service_history', 'search_manuals', 'find_similar_cases'], kaynak=2, maliyet=$0.005116"
+  },
+  {
+    "step": "privacy.masking",
+    "ok": true,
+    "detail": "maskelenen: {'EPOSTA': 1, 'TELEFON': 1}, trace: b250ddb99a561e949c0079955f011f26"
+  },
+  {
+    "step": "privacy.masking_classification",
+    "ok": true,
+    "detail": "KVKK: 1 TCKN, 1 TELEFON LLM'e gönderilmeden maskelendi.; Müşteri bölgesi bilinmiyor; merkez saha ekibine yönlendirildi."
+  },
+  {
+    "step": "agent.draft_part_order",
+    "ok": true,
+    "detail": "açılan onay: [1004]"
+  },
+  {
+    "step": "approvals.four_eyes",
+    "ok": true,
+    "detail": "teknisyen kendi talebini onaylamaya çalıştı: 403"
+  },
+  {
+    "step": "approvals.manager_approve",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "step": "approvals.stock_reserved",
+    "ok": true,
+    "detail": "stok 40 -> 39"
+  },
+  {
+    "step": "approvals.incompatible_part_rejected",
+    "ok": true,
+    "detail": "422"
+  },
+  {
+    "step": "authz.dealer_other_machine",
+    "ok": true,
+    "detail": "bayi 1 -> X300-2025-000001: 404"
+  },
+  {
+    "step": "authz.dealer_cannot_decide_warranty",
+    "ok": true,
+    "detail": "403"
+  },
+  {
+    "step": "warranty.list",
+    "ok": true,
+    "detail": "bekleyen: 5"
+  },
+  {
+    "step": "warranty.assess",
+    "ok": true,
+    "detail": "#1953: Rejected (rules) - Kesin kural: Garanti süresi 12.08.2026 tarihinde dolmuş; arıza tarihi 17.10.2026."
+  },
+  {
+    "step": "warranty.only_specialist_decides",
+    "ok": true,
+    "detail": "403"
+  }
+]

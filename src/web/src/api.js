@@ -42,3 +42,16 @@ export const LABELS = {
   WarrantySpecialist: 'Garanti uzmanı', SshManager: 'SSH yöneticisi', SystemAdmin: 'Sistem yöneticisi',
 }
 export const label = (v) => LABELS[v] ?? v ?? '-'
+
+/** multipart/form-data gönderimi (ses dosyası yükleme). Content-Type'ı tarayıcı sınırla birlikte koyar. */
+export async function apiForm(path, formData) {
+  const res = await fetch(BASE + path, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${await freshToken()}` },
+    body: formData,
+  })
+  const isJson = (res.headers.get('content-type') ?? '').includes('json')
+  const data = isJson ? await res.json() : await res.text()
+  if (!res.ok) throw new ApiError(res.status, isJson ? data : { detail: data })
+  return data
+}

@@ -1,9 +1,12 @@
 using Isbilir.Application.Common.Auditing;
+using Isbilir.Application.Features.Analytics;
 using Isbilir.Application.Features.Approvals;
+using Isbilir.Application.Features.ServiceReports;
 using Isbilir.Application.Features.Assistant;
 using Isbilir.Application.Features.ErrorCodes;
 using Isbilir.Application.Features.Machines;
 using Isbilir.Application.Features.Parts;
+using Isbilir.Application.Features.Reports;
 using Isbilir.Application.Features.Tickets;
 using Isbilir.Application.Features.Users;
 using Isbilir.Application.Features.WarrantyClaims;
@@ -23,6 +26,9 @@ public static class DependencyInjection
         services.AddScoped<IApprovalService, ApprovalService>();
         services.AddScoped<IWarrantyService, WarrantyService>();
         services.AddScoped<IAssistantService, AssistantService>();
+        services.AddScoped<IReportService, ReportService>();
+        services.AddScoped<IServiceReportService, ServiceReportService>();
+        services.AddScoped<IAnalyticsService, AnalyticsService>();
         services.AddScoped<AuditWriter>();
         return services;
     }

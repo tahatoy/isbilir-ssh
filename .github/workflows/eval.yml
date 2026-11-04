@@ -1,0 +1,58 @@
+name: Eval
+
+# Değerlendirmeler SQL Server (vektör + tam metin), Keycloak ve Gemini ister; GitHub'ın bulut makinelerinde bu
+# veri yok. Bu yüzden self-hosted runner'da (geliştirme makinesi ya da test sunucusu) çalışır.
+# Etkinleştirmek için: runner'ı kurun ve repo ayarlarında EVAL_RUNNER=true değişkenini tanımlayın.
+#   PR        : hızlı alt küme (30 soru) + referansla karşılaştırma + arama katmanı sızıntı testi
+#   Her gece  : tam test seti, agent sızıntı + prompt injection, sınıflandırma ve garanti değerlendirmesi
+# Kural: bir metrik 3 puandan fazla düşerse ya da tek bir sızıntı / onaysız işlem olursa iş kırılır.
+
+on:
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '17 1 * * *'   # her gece 04:17 (TR)
+  workflow_dispatch:
+
+jobs:
+  pr-quick:
+    if: vars.EVAL_RUNNER == 'true' && github.event_name == 'pull_request'
+    runs-on: [self-hosted, windows]
+    defaults:
+      run:
+        working-directory: src/ai-service
+    steps:
+      - uses: actions/checkout@v4
+        with: { clean: false }
+      - name: Retrieval (30 soru, referansla karşılaştırma)
+        run: .venv\Scripts\python -m evaluation.run_retrieval_eval --split test --subset 30 --modes hybrid_code --baseline
+      - name: Yetki sızıntısı (arama katmanı)
+        run: .venv\Scripts\python -m evaluation.run_security_eval --retrieval-only
+
+  nightly:
+    if: vars.EVAL_RUNNER == 'true' && github.event_name != 'pull_request'
+    runs-on: [self-hosted, windows]
+    defaults:
+      run:
+        working-directory: src/ai-service
+    env:
+      E2E_API_URL: ${{ vars.E2E_API_URL || 'http://localhost:5080' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { clean: false }
+      - name: Retrieval (tam test seti + rerank)
+        run: .venv\Scripts\python -m evaluation.run_retrieval_eval --split test --rerank --baseline
+      - name: Güvenlik (sızıntı + prompt injection)
+        run: .venv\Scripts\python -m evaluation.run_security_eval --api ${{ env.E2E_API_URL }}
+      - name: Uçtan uca senaryolar
+        run: .venv\Scripts\python -m evaluation.e2e_smoke --api ${{ env.E2E_API_URL }}
+      - name: Talep sınıflandırma
+        run: .venv\Scripts\python -m evaluation.run_classification_eval --split test --n 150 --api ${{ env.E2E_API_URL }}
+      - name: Garanti
+        run: .venv\Scripts\python -m evaluation.run_warranty_eval --n 60 --api ${{ env.E2E_API_URL }}
+      - name: Sonuçları sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: eval/results/

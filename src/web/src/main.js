@@ -6,6 +6,9 @@ import TicketsView from './views/TicketsView.vue'
 import AssistantView from './views/AssistantView.vue'
 import ApprovalsView from './views/ApprovalsView.vue'
 import WarrantyView from './views/WarrantyView.vue'
+import ReportsView from './views/ReportsView.vue'
+import ServiceReportView from './views/ServiceReportView.vue'
+import AnalyticsView from './views/AnalyticsView.vue'
 import './style.css'
 
 const router = createRouter({
@@ -16,6 +19,9 @@ const router = createRouter({
     { path: '/assistant', component: AssistantView },
     { path: '/approvals', component: ApprovalsView },
     { path: '/warranty', component: WarrantyView },
+    { path: '/reports', component: ReportsView },
+    { path: '/service-report', component: ServiceReportView },
+    { path: '/analytics', component: AnalyticsView },
   ],
 })
 

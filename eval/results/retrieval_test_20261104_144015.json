@@ -1,0 +1,366 @@
+{
+  "split": "test",
+  "k": 5,
+  "reports": [
+    {
+      "mode": "vector",
+      "n": 148,
+      "recall_at_k": 0.98,
+      "mrr": 0.825,
+      "by_kind": {
+        "code": {
+          "n": 41,
+          "recall_at_k": 1.0,
+          "mrr": 0.803
+        },
+        "doc": {
+          "n": 9,
+          "recall_at_k": 1.0,
+          "mrr": 0.889
+        },
+        "natural": {
+          "n": 51,
+          "recall_at_k": 0.941,
+          "mrr": 0.72
+        },
+        "symptom": {
+          "n": 47,
+          "recall_at_k": 1.0,
+          "mrr": 0.947
+        }
+      },
+      "p50_latency_ms": 313,
+      "failures": [
+        {
+          "id": "natural-K-106",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 1. Genel Bilgiler"
+        },
+        {
+          "id": "natural-E-208",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-300-servis-kilavuzu.md | Hidrolik Pres 300 Ton Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > E-205: Pres strok sonunda basınç tutmuyor"
+        },
+        {
+          "id": "natural-P-211",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > P-216: Acil stop devrede"
+        }
+      ]
+    },
+    {
+      "mode": "fulltext",
+      "n": 148,
+      "recall_at_k": 0.872,
+      "mrr": 0.702,
+      "by_kind": {
+        "code": {
+          "n": 41,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "doc": {
+          "n": 9,
+          "recall_at_k": 1.0,
+          "mrr": 0.815
+        },
+        "natural": {
+          "n": 51,
+          "recall_at_k": 0.627,
+          "mrr": 0.38
+        },
+        "symptom": {
+          "n": 47,
+          "recall_at_k": 1.0,
+          "mrr": 0.768
+        }
+      },
+      "p50_latency_ms": 3,
+      "failures": [
+        {
+          "id": "natural-K-101",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2024-01.md | Yağ separatör elemanı değişim periyodunun güncellenmesi"
+        },
+        {
+          "id": "natural-K-105",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > K-108: Emiş valfi kapanmıyor (yüksüz çalışmaya geçmiyor)"
+        },
+        {
+          "id": "natural-K-108",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > K-103: Hava basıncı set değerine ulaşmıyor"
+        },
+        {
+          "id": "natural-K-111",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > K-103: Hava basıncı set değerine ulaşmıyor"
+        },
+        {
+          "id": "natural-K-114",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > K-103: Hava basıncı set değerine ulaşmıyor"
+        },
+        {
+          "id": "natural-E-208",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-300-servis-kilavuzu.md | Hidrolik Pres 300 Ton Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > E-211: Valf bobini açık devre"
+        },
+        {
+          "id": "natural-E-211",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2025-01.md | Işık perdesi hizalama ve temizlik prosedürü"
+        },
+        {
+          "id": "natural-E-212",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2024-02.md | Hidrolik yağ sınıfı zorunluluğu (HLP 46)"
+        },
+        {
+          "id": "natural-E-213",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-300-servis-kilavuzu.md | Hidrolik Pres 300 Ton Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > E-211: Valf bobini açık devre"
+        },
+        {
+          "id": "natural-E-218",
+          "kind": "natural",
+          "rank": null,
+          "top1": "policies/garanti-sartlari.md | Garanti Şartları"
+        },
+        {
+          "id": "natural-C-503",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2024-03.md | İş mili aşırı ısınmasında soğutucu fanı kontrolü"
+        },
+        {
+          "id": "natural-C-506",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 2. Emniyet Kuralları"
+        },
+        {
+          "id": "natural-C-507",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > C-503: Takım bağlanamıyor"
+        },
+        {
+          "id": "natural-C-510",
+          "kind": "natural",
+          "rank": null,
+          "top1": "policies/garanti-sartlari.md | Garanti Şartları"
+        },
+        {
+          "id": "natural-C-514",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > C-517: Eksen körüklerinde yırtılma"
+        },
+        {
+          "id": "natural-P-205",
+          "kind": "natural",
+          "rank": null,
+          "top1": "bulletins/TB-2024-04.md | Kaynak çenesi teflon bandı değişim periyodu"
+        },
+        {
+          "id": "natural-P-207",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme"
+        },
+        {
+          "id": "natural-P-211",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > P-208: Konveyör durdu"
+        },
+        {
+          "id": "natural-P-216",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > P-209: Pnömatik basınç düşük"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "n": 148,
+      "recall_at_k": 0.966,
+      "mrr": 0.83,
+      "by_kind": {
+        "code": {
+          "n": 41,
+          "recall_at_k": 1.0,
+          "mrr": 0.937
+        },
+        "doc": {
+          "n": 9,
+          "recall_at_k": 1.0,
+          "mrr": 0.944
+        },
+        "natural": {
+          "n": 51,
+          "recall_at_k": 0.902,
+          "mrr": 0.619
+        },
+        "symptom": {
+          "n": 47,
+          "recall_at_k": 1.0,
+          "mrr": 0.943
+        }
+      },
+      "p50_latency_ms": 3,
+      "failures": [
+        {
+          "id": "natural-K-101",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 1. Genel Bilgiler"
+        },
+        {
+          "id": "natural-E-213",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-300-servis-kilavuzu.md | Hidrolik Pres 300 Ton Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > E-207: Koç yavaş iniyor"
+        },
+        {
+          "id": "natural-C-506",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > C-505: X ekseni servo alarmı"
+        },
+        {
+          "id": "natural-C-510",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 1. Genel Bilgiler"
+        },
+        {
+          "id": "natural-P-205",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > P-210: Vakum oluşmuyor"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid_code",
+      "n": 148,
+      "recall_at_k": 0.966,
+      "mrr": 0.847,
+      "by_kind": {
+        "code": {
+          "n": 41,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "doc": {
+          "n": 9,
+          "recall_at_k": 1.0,
+          "mrr": 0.944
+        },
+        "natural": {
+          "n": 51,
+          "recall_at_k": 0.902,
+          "mrr": 0.619
+        },
+        "symptom": {
+          "n": 47,
+          "recall_at_k": 1.0,
+          "mrr": 0.943
+        }
+      },
+      "p50_latency_ms": 4,
+      "failures": [
+        {
+          "id": "natural-K-101",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-100-servis-kilavuzu.md | Vidalı Kompresör 22 kW Servis Kılavuzu > 1. Genel Bilgiler"
+        },
+        {
+          "id": "natural-E-213",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-300-servis-kilavuzu.md | Hidrolik Pres 300 Ton Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > E-207: Koç yavaş iniyor"
+        },
+        {
+          "id": "natural-C-506",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > C-505: X ekseni servo alarmı"
+        },
+        {
+          "id": "natural-C-510",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 1. Genel Bilgiler"
+        },
+        {
+          "id": "natural-P-205",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/p-200-servis-kilavuzu.md | Yatay Akışlı Paketleme Makinası Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > P-210: Vakum oluşmuyor"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid_code+rerank",
+      "n": 148,
+      "recall_at_k": 0.986,
+      "mrr": 0.962,
+      "by_kind": {
+        "code": {
+          "n": 41,
+          "recall_at_k": 1.0,
+          "mrr": 0.988
+        },
+        "doc": {
+          "n": 9,
+          "recall_at_k": 1.0,
+          "mrr": 0.944
+        },
+        "natural": {
+          "n": 51,
+          "recall_at_k": 0.961,
+          "mrr": 0.918
+        },
+        "symptom": {
+          "n": 47,
+          "recall_at_k": 1.0,
+          "mrr": 0.989
+        }
+      },
+      "p50_latency_ms": 706,
+      "failures": [
+        {
+          "id": "natural-E-213",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/x-300-servis-kilavuzu.md | Hidrolik Pres 300 Ton Servis Kılavuzu > 4. Hata Kodları ve Arıza Giderme > E-204: Hidrolik basınç düşük"
+        },
+        {
+          "id": "natural-C-510",
+          "kind": "natural",
+          "rank": null,
+          "top1": "manuals/h-500-servis-kilavuzu.md | Dikey CNC İşleme Merkezi Servis Kılavuzu > 3. Periyodik Bakım"
+        }
+      ]
+    }
+  ],
+  "leak_failures": []
+}

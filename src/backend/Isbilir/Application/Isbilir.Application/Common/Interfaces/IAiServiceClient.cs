@@ -9,4 +9,11 @@ public interface IAiServiceClient
     Task<AgentChatResponse> ChatAsync(AgentChatRequest request, string userAccessToken, CancellationToken ct);
 
     Task<WarrantyAiResult> AssessWarrantyAsync(WarrantyAiInput input, CancellationToken ct);
+
+    Task<VoiceAiResult> VoiceReportAsync(VoiceAiRequest request, CancellationToken ct);
+
+    Task<AnalyticsAiResult> AnalyticsAskAsync(string question, CancellationToken ct);
+
+    /// <summary>Trend uyarıları ve arıza kümeleri (AI servisinin JSON'u olduğu gibi).</summary>
+    Task<System.Text.Json.JsonElement> GetAsync(string path, CancellationToken ct);
 }

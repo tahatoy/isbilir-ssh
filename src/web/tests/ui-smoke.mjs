@@ -52,6 +52,11 @@ try {
   step('yonetici.onaylar', true, `(${await mgr.locator('tr.row').count()} bekleyen)`)
   if (await mgr.locator('tr.row').count()) await mgr.locator('tr.row').first().click()
   await mgr.screenshot({ path: out('approvals') })
+  await mgr.goto(`${WEB}/reports`)
+  await mgr.waitForSelector('h1:has-text("AI kullanım raporu")')
+  await mgr.waitForSelector('td', { timeout: 10000 })
+  step('yonetici.rapor', (await mgr.locator('tbody tr').count()) > 0)
+  await mgr.screenshot({ path: out('reports') })
 
   // 3) Garanti uzmanı: iki katmanlı ön değerlendirme
   const war = await login('demo.garanti')
@@ -65,6 +70,7 @@ try {
   await war.screenshot({ path: out('warranty'), fullPage: true })
 } catch (e) {
   step('beklenmeyen hata', false, e.message)
+  for (const ctx of browser.contexts()) for (const pg of ctx.pages()) await pg.screenshot({ path: out(`hata-${Date.now()}`) }).catch(() => {})
 } finally {
   await browser.close()
 }

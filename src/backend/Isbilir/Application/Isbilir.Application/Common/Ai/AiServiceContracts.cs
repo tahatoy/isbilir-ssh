@@ -3,7 +3,7 @@ namespace Isbilir.Application.Common.Ai;
 // Python AI servisiyle konuşurken kullanılan sözleşmeler (DTO). Alan adları Python tarafındaki
 // snake_case JSON ile eşleşir (AiServiceClient JSON ayarlarında snake_case kullanır).
 
-public record AiUserContext(string UserId, string Role, int? DealerId);
+public record AiUserContext(string UserId, string Role, int? DealerId, string? Department);
 
 public record AiChatTurn(string Role, string Content);
 
@@ -29,7 +29,9 @@ public record AgentChatResponse(
     AgentUsage Usage,
     int Steps,
     string StoppedReason,
-    IReadOnlyList<string> Warnings);
+    IReadOnlyList<string> Warnings,
+    Dictionary<string, int>? Masked,
+    string? TraceId);
 
 public record WarrantyAiInput(
     int ClaimId,
@@ -52,3 +54,18 @@ public record WarrantyAiResult(
     IReadOnlyList<WarrantyAiCitation> Citations,
     AgentUsage Usage,
     IReadOnlyList<string> Warnings);
+
+// ---------------------------------------------------------------- Faz 5
+public record VoiceAiRequest(string? Transcript, string? AudioB64, string MimeType, string? SerialNo);
+
+public record VoicePart(string? PartNo, string? Name, int Qty);
+
+public record VoiceForm(string? SerialNo, string? ErrorCode, string? Symptom, string? Diagnosis, string? ActionTaken,
+    List<VoicePart>? Parts, int? DurationMin, bool? FirstTimeFix, string? FollowUp);
+
+public record VoiceAiResult(string Transcript, VoiceForm Form, AgentUsage Usage, string SttProvider,
+    List<string> Warnings, Dictionary<string, int>? Masked);
+
+public record AnalyticsAiResult(string Question, string? Sql, string Explanation, List<string> Columns,
+    List<List<System.Text.Json.JsonElement>> Rows, int RowCount, string Answer, string? Error, int Attempts,
+    AgentUsage Usage, int LatencyMs);

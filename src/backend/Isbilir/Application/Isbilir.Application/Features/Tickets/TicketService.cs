@@ -1,6 +1,7 @@
 using Isbilir.Application.Common.Auditing;
 using Isbilir.Application.Common.Exceptions;
 using Isbilir.Application.Common.Interfaces;
+using Isbilir.Application.Common.Privacy;
 using Isbilir.Application.Common.Security;
 using Isbilir.Domain.Entities;
 using Isbilir.Domain.Enums;
@@ -127,8 +128,14 @@ public class TicketService(
             .ToListAsync(ct);
         var hints = codes.Select(c => new ErrorCodeHint(c.Code, c.ModelCode, c.Description)).ToList();
 
-        var (x, usage) = await extractor.ExtractAsync(text, hints, ct);
+        // KVKK: talep metnindeki kişisel veri (telefon, e-posta, TCKN, IBAN, adres) LLM'e maskeli gider.
+        // Seri no, hata kodu ve parça no maskelenmez; kural katmanı onları orijinal metinden okur.
+        var masker = new PiiMasker();
+        var (x, usage) = await extractor.ExtractAsync(masker.Mask(text), hints, ct);
+        x = x with { Summary = masker.Unmask(x.Summary) };
         var notes = new List<string>();
+        if (masker.Found.Count > 0)
+            notes.Add("KVKK: " + string.Join(", ", masker.Found.Select(f => $"{f.Value} {f.Key}")) + " LLM'e gönderilmeden maskelendi.");
 
         string? region = null;
         if (customerId is int cid)
@@ -137,18 +144,7 @@ public class TicketService(
             if (region is null) notes.Add($"Müşteri #{cid} bulunamadı.");
         }
 
-        // 1) Hata kodu: metinde yazan kod (regex) LLM'den önce gelir; ikisi de veritabanında doğrulanır.
-        var codeByKey = codes.ToDictionary(c => c.Code);
-        var textCodes = TicketRules.FindCodes(text).Where(codeByKey.ContainsKey).ToList();
-        string? errorCode = textCodes.FirstOrDefault();
-        if (errorCode is null && x.ErrorCode is not null)
-        {
-            var llmCode = TicketRules.FindCodes(x.ErrorCode).FirstOrDefault();
-            if (llmCode is not null && codeByKey.ContainsKey(llmCode)) errorCode = llmCode;
-            else notes.Add($"LLM'in önerdiği hata kodu ({x.ErrorCode}) katalogda yok, kullanılmadı.");
-        }
-
-        // 2) Seri no: metindeki seri no > LLM > (müşterinin o modelden tek makinesi) > talepte zaten olan.
+        // 1) Seri no: metindeki seri no > LLM > (müşterinin o modelden tek makinesi) > talepte zaten olan.
         string? serial = null, serialSource = null;
         foreach (var candidate in TicketRules.FindSerials(text).Concat(
                      x.SerialNo is null ? [] : TicketRules.FindSerials(x.SerialNo)))
@@ -164,10 +160,29 @@ public class TicketService(
             break;
         }
 
+        // 2) Hata kodu adayları: metinde yazan ve katalogda olan kodlar. Makinenin modeli biliniyorsa yalnızca o
+        // modelin kodları geçerlidir. Birden çok aday varsa LLM'in seçtiği kazanır ("K-101 değil E-209" gibi
+        // olumsuzlamaları LLM anlar, regex anlamaz); LLM aday dışı bir kod uydurursa kullanılmaz.
+        var codeByKey = codes.ToDictionary(c => c.Code);
+        string? serialModel = serial is null ? null
+            : await db.Machines.Where(m => m.SerialNo == serial).Select(m => m.Model.Code).FirstAsync(ct);
+        var candidates = TicketRules.FindCodes(text).Where(codeByKey.ContainsKey).ToList();
+        if (serialModel is not null && candidates.Any(c => codeByKey[c].ModelCode == serialModel))
+            candidates = candidates.Where(c => codeByKey[c].ModelCode == serialModel).ToList();
+        var llmCode = x.ErrorCode is null ? null : TicketRules.FindCodes(x.ErrorCode).FirstOrDefault();
+        string? errorCode;
+        if (llmCode is not null && candidates.Contains(llmCode)) errorCode = llmCode;
+        else if (candidates.Count > 0) errorCode = candidates[0];
+        else if (llmCode is not null && codeByKey.TryGetValue(llmCode, out var lc)
+                 && (serialModel is null || lc.ModelCode == serialModel)) errorCode = llmCode;
+        else
+        {
+            errorCode = null;
+            if (x.ErrorCode is not null) notes.Add($"LLM'in önerdiği hata kodu ({x.ErrorCode}) katalogda ya da bu modelde yok, kullanılmadı.");
+        }
+
         // 3) Model: seri no > hata kodu > metindeki model kodu
-        string? modelCode = null;
-        if (serial is not null)
-            modelCode = await db.Machines.Where(m => m.SerialNo == serial).Select(m => m.Model.Code).FirstAsync(ct);
+        string? modelCode = serialModel;
         modelCode ??= errorCode is null ? null : codeByKey[errorCode].ModelCode;
         if (modelCode is null)
         {
