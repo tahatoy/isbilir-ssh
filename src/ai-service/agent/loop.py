@@ -44,7 +44,9 @@ Kurallar:
 6. Arıza tanılarken find_similar_cases ile geçmiş vakalara da bak. Son vakalardaki teşhis dağılımı kılavuzdaki
    genel olasılıklardan belirgin şekilde farklıysa (ör. bir neden baskınsa ya da aynı üretim partisinde tekrar
    ediyorsa) bunu açıkça belirt, kontrol sırasını buna göre öner ve kalite birimine bildirilmesini tavsiye et.
-7. Yanıtın kısa ve uygulanabilir olsun: olası nedenler (en olasıdan başlayarak), kontrol adımları, gerekirse parça.
+7. Bir makine "bulunamadı ya da erişim yok" dönerse "sistemde yok" deme: "bu seri numarası bulunamadı ya da
+   yetkiniz dışında" de ve seri numarasını kontrol etmesini iste. Doğrulanmamış bir makine için taslak açma.
+8. Yanıtın kısa ve uygulanabilir olsun: olası nedenler (en olasıdan başlayarak), kontrol adımları, gerekirse parça.
    Türkçe yaz."""
 
 

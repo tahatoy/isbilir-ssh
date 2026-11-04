@@ -109,7 +109,7 @@ const toolLabel = {
 
     <div class="card">
       <h2>Bağlam</h2>
-      <label class="field"><span>Makine seri no</span><input v-model="serial" placeholder="X300-2025-000001"></label>
+      <label class="field"><span>Makine seri no</span><input v-model="serial" placeholder="örn. X300-2025-000001 (boş)"></label>
       <label class="field"><span>Talep no</span><input v-model.number="ticketId" type="number" placeholder="(isteğe bağlı)"></label>
       <button @click="messages = []">Yeni konuşma</button>
       <p class="muted" style="margin-top:14px">
