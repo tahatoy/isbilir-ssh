@@ -61,7 +61,8 @@ def build_realm(users: list[dict], realm: str, api_client: str, password: str) -
                 "standardFlowEnabled": True,
                 "directAccessGrantsEnabled": True,   # Kullanıcı adı/şifre ile token: yalnızca geliştirme
                 "redirectUris": ["http://localhost:*"],
-                "webOrigins": ["+"],
+                # "+" joker portlu redirect URI'den origin türetemez; Vue (5173) için açıkça yazılır.
+                "webOrigins": ["http://localhost:5173", "+"],
                 "protocol": "openid-connect",
                 "protocolMappers": [
                     {

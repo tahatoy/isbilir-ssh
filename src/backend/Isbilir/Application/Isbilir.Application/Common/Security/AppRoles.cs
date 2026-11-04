@@ -11,6 +11,10 @@ public static class AppRoles
     public const string WarrantySpecialist = nameof(UserRole.WarrantySpecialist);
     public const string SshManager = nameof(UserRole.SshManager);
     public const string SystemAdmin = nameof(UserRole.SystemAdmin);
+
+    /// <summary>Yetkiden kısıtlıya doğru sıralı (PrimaryRole seçiminde kullanılır).</summary>
+    public static readonly string[] All =
+        [SystemAdmin, SshManager, WarrantySpecialist, FieldTechnician, CustomerRep, DealerTechnician];
 }
 
 // Uygulamanın token'a eklediği claim adları.

@@ -90,6 +90,11 @@ namespace Isbilir.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("Summary")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -473,6 +478,9 @@ namespace Isbilir.Infrastructure.Migrations
                     b.Property<string>("ActionTaken")
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
+
+                    b.Property<SqlVector<float>?>("CaseEmbedding")
+                        .HasColumnType("vector(768)");
 
                     b.Property<DateTime?>("ClosedAt")
                         .HasColumnType("datetime2");

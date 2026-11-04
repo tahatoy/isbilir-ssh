@@ -15,4 +15,18 @@ public static class DataScope
         var dealerId = user.DealerId ?? -1;
         return query.Where(m => m.Customer.DealerId == dealerId);
     }
+
+    public static IQueryable<Ticket> VisibleTo(this IQueryable<Ticket> query, ICurrentUser user)
+    {
+        if (!user.IsDealerUser) return query;
+        var dealerId = user.DealerId ?? -1;
+        return query.Where(t => t.Customer.DealerId == dealerId);
+    }
+
+    public static IQueryable<WarrantyClaim> VisibleTo(this IQueryable<WarrantyClaim> query, ICurrentUser user)
+    {
+        if (!user.IsDealerUser) return query;
+        var dealerId = user.DealerId ?? -1;
+        return query.Where(w => w.Machine.Customer.DealerId == dealerId);
+    }
 }

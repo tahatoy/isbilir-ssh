@@ -20,4 +20,15 @@ public class CurrentUser(IHttpContextAccessor accessor) : ICurrentUser
         Principal?.FindAll(AppClaims.Role).Select(c => c.Value).Distinct().ToList() ?? [];
 
     public bool IsInRole(string role) => Principal?.IsInRole(role) ?? false;
+
+    public string? AccessToken
+    {
+        get
+        {
+            var header = accessor.HttpContext?.Request.Headers.Authorization.ToString();
+            return header is not null && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)
+                ? header["Bearer ".Length..].Trim()
+                : null;
+        }
+    }
 }

@@ -14,6 +14,7 @@ public class ApprovalRequestConfiguration : IEntityTypeConfiguration<ApprovalReq
         builder.Property(a => a.RequestedVia).HasConversion<string>().HasMaxLength(20);
 
 
+        builder.Property(a => a.Summary).HasMaxLength(300).IsRequired();
         builder.Property(a => a.Payload).HasColumnType("json").IsRequired();
         builder.Property(a => a.DecisionNote).HasMaxLength(1000);
 

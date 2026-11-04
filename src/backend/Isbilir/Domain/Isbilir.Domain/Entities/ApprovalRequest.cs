@@ -7,7 +7,8 @@ public class ApprovalRequest
     public int Id { get; set; }
     public ApprovalType Type { get; set; }
 
-    public string Payload { get; set; } = null!;
+    public string Summary { get; set; } = null!;        // Onay listesinde görünen kısa açıklama
+    public string Payload { get; set; } = null!;          // İşlemin ayrıntıları (JSON)
 
     public ApprovalStatus Status { get; set; } = ApprovalStatus.Pending;
 

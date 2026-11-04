@@ -41,3 +41,52 @@ Authorization: Bearer {{token}}
 ### Başka bayinin (bayi 16) makinası -> 404
 GET {{host}}/api/machines/X300-2025-000001
 Authorization: Bearer {{token}}
+
+### ---------------------------------------------------------------- Faz 3
+### Sınıflandırılmamış talepler (token: demo.temsilci)
+GET {{host}}/api/tickets?unclassifiedOnly=true&pageSize=10
+Authorization: Bearer {{token}}
+
+### Talebi sınıflandır (LLM + iş kuralları) ve kaydet
+POST {{host}}/api/tickets/3561/classify
+Authorization: Bearer {{token}}
+
+### Kaydetmeden sınıflandırma önizlemesi
+POST {{host}}/api/tickets/classify-preview
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rawText": "X300-2025-000001 seri nolu presimiz E-204 veriyor, üretim durdu!", "customerId": null }
+
+### Teşhis asistanı (token: demo.teknisyen). Cevap kaynaklı; araç çağrıları ve maliyet döner.
+POST {{host}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "message": "E-204 hatası veriyor, basınç düşük. Ne kontrol etmeliyim?", "serialNo": "X300-2025-000001" }
+
+### Onay talepleri (bekleyenler)
+GET {{host}}/api/approvals?status=Pending
+Authorization: Bearer {{token}}
+
+### Onay kararı (token: demo.yonetici; kendi talebinizi onaylayamazsınız)
+POST {{host}}/api/approvals/1/decision
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "approve": true, "note": "Uygun" }
+
+### Karar bekleyen garanti talepleri (token: demo.garanti)
+GET {{host}}/api/warranty-claims?pendingOnly=true
+Authorization: Bearer {{token}}
+
+### İki katmanlı ön değerlendirme (kural + LLM)
+POST {{host}}/api/warranty-claims/1958/assess
+Authorization: Bearer {{token}}
+
+### Uzman kararı
+POST {{host}}/api/warranty-claims/1958/decision
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "decision": "Approved" }

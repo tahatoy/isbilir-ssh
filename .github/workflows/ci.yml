@@ -7,20 +7,47 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
+  backend:
     runs-on: ubuntu-latest
-
     steps:
-      # 1. Adım: Repodaki kodları GitHub sunucusuna çek
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Adım: .NET ortamını kur 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.x'
 
-      # 3. Adım: Solution dosyasını derle 
       - name: Build solution
-        run: dotnet build Isbilir.sln
+        run: dotnet build Isbilir.sln -c Release
+
+      # İş kuralları (talep yönlendirme, garanti kuralları, onay yetkileri) birim testleri
+      - name: Unit tests
+        run: dotnet test src/backend/Isbilir/Tests/Isbilir.UnitTests/Isbilir.UnitTests.csproj -c Release --no-build
+
+  ai-service:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/ai-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      # Derleme kontrolü (sözdizimi). Veritabanı ve LLM gerektiren değerlendirmeler Faz 4'te CI'a bağlanacak.
+      - name: Compile check
+        run: python -m compileall -q common ingestion retrieval rag agent warranty api evaluation
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
