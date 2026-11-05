@@ -1,3 +1,5 @@
+using Isbilir.API.Infrastructure;
+using Microsoft.AspNetCore.RateLimiting;
 using Isbilir.Application.Features.WarrantyClaims;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,6 +21,7 @@ public class WarrantyController(IWarrantyService warranty) : ControllerBase
 
     /// <summary>Ön değerlendirme. save=false ise öneri kaydedilmez (değerlendirme seti).</summary>
     [HttpPost("{id:int}/assess")]
+    [AiBudget, EnableRateLimiting(AiLimits.RatePolicy)]
     public async Task<ActionResult<WarrantyAssessmentDto>> Assess(int id, [FromQuery] bool save = true, CancellationToken ct = default) =>
         Ok(await warranty.AssessAsync(id, save, ct));
 

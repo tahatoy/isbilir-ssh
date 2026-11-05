@@ -35,8 +35,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # Birim testlerinin tek dış bağımlılığı SQL doğrulayıcının ayrıştırıcısı (sqlglot)
+      - name: Install test dependencies
+        run: pip install "sqlglot>=30.29,<31"
       - name: Compile check
-        run: python -m compileall -q common ingestion retrieval rag agent warranty api evaluation privacy
+        run: python -m compileall -q common ingestion retrieval rag agent warranty api evaluation privacy analytics voice mcp_server
       # Veritabanı ve LLM gerektirmeyen birim testleri: KVKK maskeleme, sorgu ayrıştırma, RRF.
       # Veritabanı + LLM gerektiren değerlendirmeler eval.yml'de (self-hosted runner).
       - name: Unit tests
@@ -54,3 +57,15 @@ jobs:
           node-version: '24'
       - run: npm install --no-audit --no-fund
       - run: npm run build
+
+  # Canlı demo imajları derlenebiliyor mu (push yok)
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f deploy/api.Dockerfile -t isbilir-api:ci .
+      - name: Build AI service image
+        run: docker build -f deploy/ai.Dockerfile -t isbilir-ai:ci .
+      - name: Build web image
+        run: docker build -f deploy/web.Dockerfile --build-arg VITE_PUBLIC_URL=https://demo.example.com -t isbilir-web:ci .

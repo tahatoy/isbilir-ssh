@@ -1,3 +1,5 @@
+using Isbilir.API.Infrastructure;
+using Microsoft.AspNetCore.RateLimiting;
 using Isbilir.Application.Features.ServiceReports;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,6 +13,7 @@ public class ServiceReportsController(IServiceReportService reports) : Controlle
 {
     /// <summary>Ses kaydı (audio) ya da metin (transcript) ile form taslağı. multipart/form-data.</summary>
     [HttpPost("draft")]
+    [AiBudget, EnableRateLimiting(AiLimits.RatePolicy)]
     [RequestSizeLimit(12 * 1024 * 1024)]
     public async Task<ActionResult<ServiceReportDraftDto>> Draft([FromForm] int ticketId, [FromForm] string? transcript,
         IFormFile? audio, CancellationToken ct)

@@ -31,7 +31,6 @@ onMounted(load)
 <template>
   <div class="page-head">
     <div>
-      <h1>Onaylar</h1>
       <div class="muted">Agent'ın ve kullanıcıların açtığı işlem talepleri. İşlem ancak yetkili onayıyla gerçekleşir; kimse kendi talebini onaylayamaz.</div>
     </div>
     <select v-model="status" style="width:180px">

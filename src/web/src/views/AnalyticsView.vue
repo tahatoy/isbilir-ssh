@@ -35,21 +35,27 @@ onMounted(async () => {
 <template>
   <div class="page-head">
     <div>
-      <h1>Yönetici analizi</h1>
       <div class="muted">Doğal dilde soru sorun; AI yalnızca okuma yetkili view'lar üzerinde SQL yazar, sorgu çalıştırılmadan önce doğrulanır.</div>
     </div>
   </div>
   <ErrorBox :error="error" />
 
-  <div class="card" v-if="trends">
-    <h2>Trend uyarıları <span class="muted" style="font-weight:400">(son 8 ay, aynı modelin diğer partilerine göre)</span></h2>
-    <div v-if="!trends.alerts?.length" class="muted">Anormal artış yok.</div>
-    <div v-for="a in trends.alerts" :key="a.production_batch + a.diagnosis" class="alert" style="background:#fde8e8;color:var(--bad)">
-      <strong>{{ a.model_code }} · {{ a.production_batch }}</strong> — {{ a.message }}
-      <div class="muted" style="font-size:12px">lift {{ a.lift }}× · z {{ a.z_score }} · başlangıç {{ a.onset_month ?? '-' }}
-        · aylık: <span v-for="(v, k) in a.monthly" :key="k">{{ k.slice(5) }}:{{ v }} </span></div>
+  <template v-if="trends">
+    <div v-if="!trends.alerts?.length" class="card muted" style="margin-bottom:16px">Son 8 ayda anormal arıza artışı yok.</div>
+    <div v-for="a in trends.alerts" :key="a.production_batch + a.diagnosis" class="hazard" role="alert">
+      <div class="stripe"></div>
+      <div class="body">
+        <strong>{{ a.model_code }} · {{ a.production_batch }}: {{ a.diagnosis }}</strong>
+        <span>{{ a.message }}</span>
+        <div class="muted" style="font-size:12px;margin-top:4px">Diğer partilere göre {{ a.lift }} kat · z {{ a.z_score }} · başlangıç {{ a.onset_month ?? '-' }}</div>
+      </div>
+      <div class="act">
+        <div class="bars" style="height:44px;width:150px;gap:2px" :title="'Aylık arıza sayısı'">
+          <div v-for="[k, v] in Object.entries(a.monthly).sort()" :key="k" class="bar" :style="{ height: (v / Math.max(1, ...Object.values(a.monthly)) * 100) + '%', background: 'var(--graphite-2)' }" :title="`${k}: ${v}`"></div>
+        </div>
+      </div>
     </div>
-  </div>
+  </template>
 
   <div class="card">
     <h2>Soru sor</h2>

@@ -45,7 +45,6 @@ onMounted(load)
 <template>
   <div class="page-head">
     <div>
-      <h1>Garanti talepleri</h1>
       <div class="muted">Kesin kurallar kodda kontrol edilir; yoruma açık istisnaları (yanlış kullanım, sarf malzemesi) AI değerlendirir. Kararı garanti uzmanı verir.</div>
     </div>
     <label class="row-inline"><input type="checkbox" v-model="pendingOnly" style="width:auto"> Yalnızca karar bekleyenler</label>

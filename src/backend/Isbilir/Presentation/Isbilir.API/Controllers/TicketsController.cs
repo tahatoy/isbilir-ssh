@@ -1,3 +1,5 @@
+using Isbilir.API.Infrastructure;
+using Microsoft.AspNetCore.RateLimiting;
 using Isbilir.Application.Features.Tickets;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,6 +24,7 @@ public class TicketsController(ITicketService tickets) : ControllerBase
 
     /// <summary>Yeni talep; varsayılan olarak hemen sınıflandırılır.</summary>
     [HttpPost]
+    [AiBudget, EnableRateLimiting(AiLimits.RatePolicy)]
     public async Task<ActionResult<TicketDetailDto>> Create(CreateTicketRequest request, CancellationToken ct)
     {
         var ticket = await tickets.CreateAsync(request, ct);
@@ -30,11 +33,13 @@ public class TicketsController(ITicketService tickets) : ControllerBase
 
     /// <summary>LLM (structured output) + iş kurallarıyla sınıflandır ve kaydet.</summary>
     [HttpPost("{id:int}/classify")]
+    [AiBudget, EnableRateLimiting(AiLimits.RatePolicy)]
     public async Task<ActionResult<ClassificationResultDto>> Classify(int id, CancellationToken ct) =>
         Ok(await tickets.ClassifyAsync(id, ct));
 
     /// <summary>Kaydetmeden sınıflandırma önizlemesi (değerlendirme seti bu uç noktayı kullanır).</summary>
     [HttpPost("classify-preview")]
+    [AiBudget, EnableRateLimiting(AiLimits.RatePolicy)]
     public async Task<ActionResult<ClassificationResultDto>> Preview(ClassifyPreviewRequest request, CancellationToken ct) =>
         Ok(await tickets.PreviewAsync(request, ct));
 }

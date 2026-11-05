@@ -494,4 +494,9 @@ infra/keycloak/import/*.json
 
 scripts/dev/logs/
 scripts/dev/task.cmd
+scripts/dev/watch.cmd
+scripts/dev/go.flag
 data/.cache/
+deploy/backup/
+deploy/.env
+deploy/keycloak/*.json

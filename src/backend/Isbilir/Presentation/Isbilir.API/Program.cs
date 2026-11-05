@@ -16,6 +16,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(connectionString, builder.Configuration);
 builder.Services.AddKeycloakAuth(builder.Configuration, builder.Environment);
+builder.Services.AddAiLimits(builder.Configuration);
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -40,15 +41,18 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi().AllowAnonymous();               // /openapi/v1.json
     app.MapScalarApiReference().AllowAnonymous();    // /scalar
 }
-else
+else if (builder.Configuration["HTTPS_REDIRECT"] != "false")
 {
+    // Docker'da TLS'i önündeki ters vekil (Caddy/nginx) sonlandırıyorsa HTTPS_REDIRECT=false.
     app.UseHttpsRedirection();
 }
 
 app.UseCors(WebCors);
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapControllers();
+app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 
 app.Run();

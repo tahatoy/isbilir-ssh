@@ -11,3 +11,6 @@ public class BusinessRuleException(string message) : Exception(message);
 
 /// <summary>Dış servis (LLM, AI servisi) kullanılamıyor.</summary>
 public class ExternalServiceException(string message, Exception? inner = null) : Exception(message, inner);
+
+/// <summary>AI kullanım limiti (günlük bütçe ya da istek sıklığı) aşıldı. HTTP 429.</summary>
+public class QuotaExceededException(string message) : Exception(message);

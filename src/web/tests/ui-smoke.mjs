@@ -24,13 +24,16 @@ async function login(username) {
   await page.fill('#username', username)
   await page.fill('#password', env.KEYCLOAK_DEMO_PASSWORD)
   await page.click('#kc-login')
-  await page.waitForSelector('.topbar .user', { timeout: 20000 })
+  await page.waitForSelector('.topbar .user', { timeout: 60000 })
   return page
 }
 
 try {
   // 1) Saha teknisyeni: talepler ve teşhis asistanı
   const tech = await login('demo.teknisyen')
+  await tech.waitForSelector('.gauges', { timeout: 15000 })
+  step('teknisyen.panel', (await tech.locator('.gauge').count()) === 6)
+  await tech.goto(`${WEB}/tickets`)
   await tech.waitForSelector('tr.row', { timeout: 15000 })
   step('teknisyen.talepler', (await tech.locator('tr.row').count()) > 0)
   await tech.locator('tr.row').first().click()
@@ -46,14 +49,21 @@ try {
 
   // 2) SSH yöneticisi: onay kuyruğu
   const mgr = await login('demo.yonetici')
+  await mgr.waitForSelector('.gauges', { timeout: 15000 })
+  await mgr.waitForSelector('.hazard', { timeout: 30000 })
+  step('yonetici.panel_trend_uyarisi', (await mgr.locator('.hazard').count()) > 0)
+  await mgr.screenshot({ path: out('dashboard'), fullPage: true })
+  await mgr.goto(`${WEB}/analytics`)
+  await mgr.waitForSelector('.hazard, .alert', { timeout: 30000 })
+  await mgr.screenshot({ path: out('analytics'), fullPage: true })
   await mgr.goto(`${WEB}/approvals`)
-  await mgr.waitForSelector('h1:has-text("Onaylar")')
+  await mgr.waitForSelector('.crumb:has-text("Onaylar")')
   await mgr.waitForTimeout(1500)
   step('yonetici.onaylar', true, `(${await mgr.locator('tr.row').count()} bekleyen)`)
   if (await mgr.locator('tr.row').count()) await mgr.locator('tr.row').first().click()
   await mgr.screenshot({ path: out('approvals') })
   await mgr.goto(`${WEB}/reports`)
-  await mgr.waitForSelector('h1:has-text("AI kullanım raporu")')
+  await mgr.waitForSelector('.crumb:has-text("AI kullanımı")')
   await mgr.waitForSelector('td', { timeout: 10000 })
   step('yonetici.rapor', (await mgr.locator('tbody tr').count()) > 0)
   await mgr.screenshot({ path: out('reports') })

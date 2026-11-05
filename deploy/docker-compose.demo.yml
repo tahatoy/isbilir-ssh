@@ -1,0 +1,103 @@
+# İşbilir SSH canlı demo: tek sunucuda tüm sistem.  Ayrıntı: docs/deploy.md
+#   cp .env.demo.example .env   (doldurun)   ->   docker compose -f docker-compose.demo.yml up -d --build
+# Dışarıya yalnızca Caddy açılır (80/443, otomatik Let's Encrypt). Diğer servisler iç ağda.
+#   https://DEMO_HOST/        Vue arayüzü
+#   https://DEMO_HOST/api/    .NET API
+#   https://DEMO_HOST/auth/   Keycloak (giriş)
+name: isbilir-demo
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DEMO_HOST: ${DEMO_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [web, api, keycloak]
+
+  sqlserver:
+    build: { context: .., dockerfile: deploy/sqlserver.Dockerfile }
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer          # demo/portföy amaçlı; ticari kullanımda lisanslı sürüm gerekir
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      DB_NAME: isbilir
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    volumes:
+      - sql-data:/var/opt/mssql
+      - ./backup:/backup:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1 FROM sys.databases WHERE name='isbilir'\" -h -1 | grep -q 1"]
+      interval: 15s
+      retries: 40
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    restart: unless-stopped
+    command: ["start", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      KC_DB: dev-file                       # demo için gömülü veritabanı (realm her açılışta dosyadan gelir)
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: https://${DEMO_HOST}/auth
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"  # API anahtarları iç ağdan (http://keycloak:8080) okur
+      KC_PROXY_HEADERS: xforwarded
+      DEMO_URL: https://${DEMO_HOST}         # realm dosyasındaki ${DEMO_URL} yer tutucusu
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+      - kc-data:/opt/keycloak/data
+
+  ai:
+    build: { context: .., dockerfile: deploy/ai.Dockerfile }
+    restart: unless-stopped
+    environment:
+      MSSQL_ODBC_CONNECTION_STRING: Driver={ODBC Driver 18 for SQL Server};Server=sqlserver;Database=isbilir;UID=isbilir_app;PWD=${APP_DB_PASSWORD};TrustServerCertificate=yes
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      AI_SERVICE_INTERNAL_KEY: ${AI_SERVICE_INTERNAL_KEY}
+      BACKEND_API_URL: http://api:8080
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    depends_on:
+      sqlserver: { condition: service_healthy }
+
+  api:
+    build: { context: .., dockerfile: deploy/api.Dockerfile }
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__DefaultConnection: Server=sqlserver;Database=isbilir;User Id=isbilir_app;Password=${APP_DB_PASSWORD};TrustServerCertificate=True
+      Keycloak__Authority: https://${DEMO_HOST}/auth/realms/isbilir
+      Keycloak__MetadataAddress: http://keycloak:8080/auth/realms/isbilir
+      Keycloak__Audience: isbilir-api
+      AI_SERVICE_URL: http://ai:8765
+      AI_SERVICE_INTERNAL_KEY: ${AI_SERVICE_INTERNAL_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      WEB_ORIGIN: https://${DEMO_HOST}
+      # Demo maliyet korumaları (bkz. docs/faz-6.md)
+      AI_BUDGET_USER_DAILY_USD: ${AI_BUDGET_USER_DAILY_USD:-0.25}
+      AI_BUDGET_GLOBAL_DAILY_USD: ${AI_BUDGET_GLOBAL_DAILY_USD:-3}
+      AI_RATE_PER_MINUTE: ${AI_RATE_PER_MINUTE:-10}
+    depends_on:
+      sqlserver: { condition: service_healthy }
+      keycloak: { condition: service_started }
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args: { VITE_PUBLIC_URL: "https://${DEMO_HOST}" }
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  sql-data:
+  kc-data:

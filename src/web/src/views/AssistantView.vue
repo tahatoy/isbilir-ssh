@@ -62,7 +62,6 @@ const toolLabel = {
     <div class="card chat">
       <div class="page-head" style="margin-bottom:8px">
         <div>
-          <h1>Teşhis asistanı</h1>
           <div class="muted">Kılavuz, bülten, benzer vakalar ve makine geçmişiyle çalışır. Sipariş ve müşteri yanıtları yalnızca onaya gönderilir.</div>
         </div>
       </div>

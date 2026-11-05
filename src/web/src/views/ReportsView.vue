@@ -22,7 +22,6 @@ onMounted(load)
 <template>
   <div class="page-head">
     <div>
-      <h1>AI kullanım raporu</h1>
       <div class="muted">Departman ve işlem bazında çağrı sayısı, maliyet ve gecikme. Kaynak: denetim kaydı (audit log).</div>
     </div>
     <select v-model.number="days" style="width:140px">
@@ -31,11 +30,11 @@ onMounted(load)
   </div>
   <ErrorBox :error="error" />
   <template v-if="report">
-    <div class="row-inline" style="gap:12px;margin-bottom:12px">
-      <div class="card" style="flex:1"><div class="muted">Çağrı</div><h1>{{ report.calls }}</h1></div>
-      <div class="card" style="flex:1"><div class="muted">Toplam maliyet</div><h1>{{ fmtUsd(report.costUsd) }}</h1></div>
-      <div class="card" style="flex:1"><div class="muted">Çağrı başı</div><h1>{{ fmtUsd(report.calls ? report.costUsd / report.calls : 0) }}</h1></div>
-      <div class="card" style="flex:1"><div class="muted">p95 gecikme</div><h1>{{ (report.p95LatencyMs / 1000).toFixed(1) }} sn</h1></div>
+    <div class="gauges" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="gauge"><div class="label">Çağrı</div><div class="value">{{ report.calls }}</div></div>
+      <div class="gauge"><div class="label">Toplam maliyet</div><div class="value">{{ fmtUsd(report.costUsd) }}</div></div>
+      <div class="gauge"><div class="label">Çağrı başına</div><div class="value">{{ fmtUsd(report.calls ? report.costUsd / report.calls : 0) }}</div></div>
+      <div class="gauge"><div class="label">p95 gecikme</div><div class="value">{{ (report.p95LatencyMs / 1000).toFixed(1) }} sn</div></div>
     </div>
     <div class="card">
       <table>

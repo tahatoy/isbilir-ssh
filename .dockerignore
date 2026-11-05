@@ -1,0 +1,19 @@
+# İmajlara gizli bilgi ve büyük yerel klasörler girmesin
+.git
+.env
+**/.env
+**/.env.local
+deploy/.env
+deploy/backup
+deploy/keycloak
+infra/keycloak/import
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/bin
+**/obj
+.vs
+data/.cache
+eval/results
+scripts/dev/logs

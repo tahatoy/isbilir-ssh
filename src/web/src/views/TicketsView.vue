@@ -57,7 +57,6 @@ onMounted(load)
 <template>
   <div class="page-head">
     <div>
-      <h1>Talepler</h1>
       <div class="muted">Gelen talepler LLM ile okunur; öncelik ve ekip şirket kurallarıyla kodda belirlenir.</div>
     </div>
     <div class="row-inline">
@@ -92,7 +91,7 @@ onMounted(load)
             <td>{{ t.id }}</td>
             <td class="muted">{{ fmtDate(t.createdAt) }}</td>
             <td>{{ t.customerTitle }}</td>
-            <td>{{ t.preview }}</td>
+            <td><span class="clamp">{{ t.preview }}</span></td>
             <td><span v-if="t.category" class="badge">{{ label(t.category) }}</span><span v-else class="badge warn">Yeni</span></td>
             <td><span v-if="t.priority" class="badge" :class="t.priority">{{ label(t.priority) }}</span></td>
           </tr>

@@ -14,6 +14,7 @@ public class AppExceptionHandler(IProblemDetailsService problemDetails, ILogger<
             NotFoundException => (StatusCodes.Status404NotFound, "Bulunamadı"),
             ForbiddenException => (StatusCodes.Status403Forbidden, "Yetki yok"),
             BusinessRuleException => (StatusCodes.Status422UnprocessableEntity, "İş kuralı ihlali"),
+            QuotaExceededException => (StatusCodes.Status429TooManyRequests, "AI kullanım limiti"),
             ExternalServiceException => (StatusCodes.Status503ServiceUnavailable, "Dış servis kullanılamıyor"),
             _ => (0, ""),
         };

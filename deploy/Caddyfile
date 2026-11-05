@@ -1,0 +1,14 @@
+# Tek alan adı, otomatik HTTPS. /api ve /auth ilgili servislere, geri kalan her şey arayüze gider.
+{$DEMO_HOST} {
+    encode zstd gzip
+    handle /api/* { reverse_proxy api:8080 }
+    handle /health { reverse_proxy api:8080 }
+    handle /auth/* { reverse_proxy keycloak:8080 }
+    handle { reverse_proxy web:80 }
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+}

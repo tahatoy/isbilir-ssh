@@ -1,6 +1,7 @@
 using Isbilir.Application.Common.Auditing;
 using Isbilir.Application.Features.Analytics;
 using Isbilir.Application.Features.Approvals;
+using Isbilir.Application.Features.Dashboard;
 using Isbilir.Application.Features.ServiceReports;
 using Isbilir.Application.Features.Assistant;
 using Isbilir.Application.Features.ErrorCodes;
@@ -29,6 +30,8 @@ public static class DependencyInjection
         services.AddScoped<IReportService, ReportService>();
         services.AddScoped<IServiceReportService, ServiceReportService>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
+        services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<Common.Ai.IAiBudget, Common.Ai.AiBudget>();
         services.AddScoped<AuditWriter>();
         return services;
     }

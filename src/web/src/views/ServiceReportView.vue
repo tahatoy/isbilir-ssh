@@ -87,7 +87,6 @@ async function submit() {
 <template>
   <div class="page-head">
     <div>
-      <h1>Sesli servis raporu</h1>
       <div class="muted">Sahada sesli not bırakın; AI formu doldurur, siz kontrol edip onaylarsınız. Onaysız hiçbir şey kaydedilmez.</div>
     </div>
   </div>
